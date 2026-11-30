@@ -45,29 +45,18 @@ BriCS staff do not copy or move data on behalf of users, and bespoke transfers
 cannot be arranged by exception. Every transfer described here is one the
 user runs themselves.
 
-> **No storage on Isambard is backed up.** All storage on BriCS facilities —
-> `$HOME`, `$PROJECTDIR`, `$SCRATCHDIR`, and the data mover's S3 staging area
-> alike — is working storage only. It is not backed up and is not intended
-> for long-term or archival storage of data. Users are responsible for
-> regularly backing up important data to another location throughout the
-> project, and for copying off any data that should remain accessible before
-> the project end date — data cannot be recovered once it is lost.
-
 ## Critical Rules
 
-- ⚠️ **No storage is backed up.** Never let a user assume any Isambard
-  storage area is durable or recoverable. Proactively raise data
-  egress/backup planning for a whole-project timeline, not just at the end —
-  see the warning above and the `storage` skill.
+- ⚠️ **No storage is backed up**, including the data mover's staging area.
+  Raise backup and data-egress planning for the whole project, not just at
+  the end (see the `storage` skill).
 - ⚠️ **The data mover is early access.** Only suggest it to a user who has
   confirmed they have been granted access. Its endpoints, configuration, and
   behaviour may change without notice, and it is under active development —
   do not present it as a stable, general-availability service.
-- Never run a large transfer directly on a login node. Login node sessions
-  are resource-limited (on Isambard-AI, the equivalent of one CPU core,
-  4 GiB of memory, and 500 tasks); a large `scp`/`rsync`/`rclone` copy
-  started there is likely to be killed by the out-of-memory killer. Submit it as a Slurm job
-  instead (see the `login` skill for login-node limits).
+- Never run a large transfer directly on a login node: login sessions are
+  resource-limited (see the `login` skill), and a large `scp`/`rsync`/`rclone`
+  copy is likely to be killed. Submit it as a Slurm job instead.
 - ⚠️ Never put private or sensitive data in project public shared storage
   (`$PROJECTDIR_PUBLIC`, `/projects/public/PROJECT`) — every user on the
   facility can read it, even if it is only there briefly. Use

@@ -140,20 +140,9 @@ scancel <JOBID>    # release when done — always do this
 
 ## `interactive` Reservation (Isambard-AI Phase 2)
 
-A dedicated pool of Phase 2 nodes for short-lived interactive work (debugging,
-development, exploratory analysis) with shorter queue times than `workq`.
-
-```bash
-srun --gpus=1 --reservation=interactive --pty bash -i
-```
-
-| Limit | Value |
-|-------|-------|
-| Maximum job size | 4 nodes (16 GPUs) |
-| Maximum walltime | 8 hours |
-| Default walltime (no `--time`) | 30 minutes |
-| Maximum running jobs per user | 1 |
-| Maximum queued jobs per user | 1 |
+The command, limits and billing are in SKILL.md under *`interactive`
+reservation*. It is a dedicated pool of Phase 2 nodes with shorter queue
+times than `workq`.
 
 The reservation uses the hidden `interactive` partition and `interactive_qos`. Jobs do
 not appear in plain `squeue --me`; list them with:
@@ -171,7 +160,6 @@ squeue --me --partition=interactive   # or: squeue --me --all
 
 - Short-lived work only. Long-running or high-throughput jobs are not permitted;
   usage is monitored.
-- Billed at a 50% premium: one node-hour on the reservation is charged as 1.5 NHR.
 
 ---
 
@@ -247,16 +235,9 @@ For jobs requiring **256 or more nodes**, consider scheduling outside Bristol bu
 
 ## Job Dependencies (Advanced)
 
-The basics guide covers `singleton`. Additional types:
-
-| Type | Behaviour |
-|------|-----------|
-| `afterok:<ID>` | Start only if job `<ID>` completed with exit code 0 |
-| `afterany:<ID>` | Start after job `<ID>` finishes, regardless of exit code |
-| `afternotok:<ID>` | Start only if job `<ID>` failed |
-| `singleton` | Only one job with this name+user runs at a time |
-
-Capture job IDs in scripts with `--parsable`:
+SKILL.md covers `afterok`, `afterany`, `afternotok`, `singleton` and capturing
+job IDs with `--parsable`. To chain more than two jobs, pass each ID to the
+next:
 
 ```bash
 JOBID_1=$(sbatch --parsable job1.sh)
@@ -264,26 +245,16 @@ JOBID_2=$(sbatch --parsable --dependency=afterok:${JOBID_1} job2.sh)
 JOBID_3=$(sbatch --parsable --dependency=afterok:${JOBID_2} job3.sh)
 ```
 
-View dependency status:
-```bash
-squeue --me --Format="JobID,Name,StateCompact:6,TimeUsed,ReasonList,Dependency:32"
-```
-
 ---
 
 ## Job Arrays (Advanced)
 
-Control concurrency and step size:
-
-```bash
-#SBATCH --array=1-100%4     # max 4 tasks running simultaneously
-#SBATCH --array=0-90:10     # tasks 0, 10, 20, ... 90
-```
+SKILL.md covers array syntax, concurrency limits and cancelling tasks; the
+maximum array size per system is in its *Partitions and limits* table.
 
 Large arrays with generous `--time` can exhaust a project's reserved credit even when the
-overall allocation is not spent. Prefer concurrent `srun` steps for many short tasks.
-
-On Isambard-AI Phase 2 the maximum array size is **1000** tasks.
+overall allocation is not spent (see *QOS and Resource Limits* below). Prefer concurrent
+`srun` steps for many short tasks.
 
 ---
 
@@ -296,10 +267,8 @@ sacctmgr show user $(whoami) withassoc   # your accounts, QOS, and limits
 
 `MaxTRESPA` limits simultaneous resource usage (GPUs, nodes) per project.
 
-Per-system partitions, QoS names and user/project limits are summarised in SKILL.md
-under *Partitions and limits*. On Isambard-AI Phase 2, a submission that would exceed a
-per-user limit (256 running, 512 pending + running jobs) is rejected at submit time
-rather than queued.
+Per-system partitions, QoS names and user/project limits are in SKILL.md under
+*Partitions and limits*.
 
 Slurm reserves credits based on **requested** resources × **requested** walltime when a job
 is queued or running. Only actual consumption is charged after completion, but the
