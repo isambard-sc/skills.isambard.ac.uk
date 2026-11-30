@@ -183,8 +183,7 @@ When creating a new skill, complete the following steps in order:
 
 - Edit `site/plugins/<plugin-name>/skills/<skill-name>/SKILL.md` directly.
 - Increment `metadata.version` in the frontmatter for significant changes.
-- Update the `"description"` in both `marketplace.json` files if the summary changed.
-- Update the skill card description in `index.html` if the summary changed.
+- If the change alters what the skill covers, update its one-line summary in `site/marketplace.json`, its card in `site/index.html`, and its row in the `README.md` skills table. The `.claude-plugin/marketplace.json` files describe the plugin, not individual skills; leave them alone.
 - Do **not** rename or move skill files once published — existing integrations may already reference the URL.
 
 ---

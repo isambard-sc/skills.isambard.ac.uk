@@ -252,8 +252,10 @@ prompts to the wrong skill: add prompts for the change to the skill's
 `evals/evals.json`, and run the Skill routing workflow
 (`.github/workflows/routing.yml`) on the branch before merging.
 
-Also update descriptions in both `marketplace.json` files if the skill
-summary has changed materially.
+If the change alters what the skill covers, update its one-line summary in
+`site/marketplace.json`, its card in `site/index.html`, and its row in the
+`README.md` skills table. The `.claude-plugin/marketplace.json` files
+describe the plugin, not individual skills; leave them alone.
 
 ---
 
