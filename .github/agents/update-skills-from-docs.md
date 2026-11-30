@@ -202,6 +202,10 @@ Compare the fetched docs against the existing skill. Flag differences in:
 - New Critical Rules or policy changes
 - Removed or deprecated features
 
+If the skill has an `evals/evals.json`, check it too: a case's expected
+behaviour, or a prompt that assumes how Isambard works, can be contradicted by
+the change.
+
 ### Step 4 — Decide whether to update
 
 Update the skill if any of the following are true:
@@ -217,6 +221,19 @@ Do **not** update the skill for:
 - Minor prose rewording with no information change
 - New links in the docs that are already in the skill's Further Reading
 
+Several skills can cite the same page. Each fact lives in one skill, the one
+that owns its topic, and the others link to that skill rather than repeating
+it (see "Linking to other skills" in `skills-agent.md`). So when a page
+changes:
+
+- Add a new fact only to the skill that owns the topic. That is usually the
+  skill whose `source_url` is the page, but not always: a page such as the
+  FAQs is no skill's `source_url`, so judge by topic.
+- In every other skill citing the page, only correct or remove statements the
+  change contradicts. At most, add "see the `<owner>` skill" where an agent
+  would need the new fact, or a one-line Critical Rule with no numbers or
+  commands. Don't copy the fact.
+
 ### Step 5 — Write the update
 
 Edit `site/plugins/<plugin-name>/skills/<skill-name>/SKILL.md`:
@@ -224,6 +241,16 @@ Edit `site/plugins/<plugin-name>/skills/<skill-name>/SKILL.md`:
 - Apply the minimum diff needed — preserve existing structure where accurate, only change what is actually different
 - Increment `metadata.version` (e.g. `"1.0"` → `"1.1"`)
 - Do **not** rename or move the file
+- Correct any case in the skill's `evals/evals.json` that the docs now
+  contradict
+
+Never change a skill's `name`. Change its `description` only when the docs
+make it wrong (it names something removed or renamed, or misses the topic
+the change adds), and keep it within 1024 characters. An agent picks a skill
+from its name and description alone, so a description change can send
+prompts to the wrong skill: add prompts for the change to the skill's
+`evals/evals.json`, and run the Skill routing workflow
+(`.github/workflows/routing.yml`) on the branch before merging.
 
 Also update descriptions in both `marketplace.json` files if the skill
 summary has changed materially.

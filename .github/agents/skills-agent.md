@@ -57,7 +57,7 @@ metadata:
 - `metadata.version`: increment when making significant changes
 - `metadata.source_url`: the primary docs.isambard.ac.uk URL this skill was derived from; used by the update agent to detect stale content
 - `metadata.supplementary_urls`: optional list of additional docs.isambard.ac.uk pages that contributed content to this skill
-- The docs sync (see "Checking All Skills for Staleness" in `update-skills-from-docs.md`) watches exactly the pages in `source_url` and `supplementary_urls`, so list every page the skill's content comes from
+- The docs sync (see "Checking All Skills for Staleness" in `update-skills-from-docs.md`) watches exactly the pages in `source_url` and `supplementary_urls`, so list every page the skill's content comes from, including the page behind any one-line rule it repeats from another skill. Don't list a page whose content the skill only reaches by linking to another skill: the sync would then edit this skill for changes that belong to the other
 
 ### Markdown body sections
 

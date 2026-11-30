@@ -16,7 +16,7 @@ bad answer. If the answer can't be read at all, every change ends up there.
 Usage (in the sync worktree, after the agent's edits are committed):
   render_sync_pr.py --hunks HUNKS.json --agent-output OUT --base SHA
       --repo-url URL [--pr N] --from SHA --to SHA --checks FILE [--checks-failed]
-      [--report REPORT.md] [--agent-link MD]
+      [--report REPORT.md] [--agent-link MD] [--routing FILE]
 """
 
 import argparse
@@ -176,6 +176,7 @@ def main():
     ap.add_argument("--checks-failed", action="store_true")
     ap.add_argument("--report", help="docs_changes.py report, for cited URLs with no docs page")
     ap.add_argument("--agent-link", default="")
+    ap.add_argument("--routing", help="routing_inputs_changed.py output: why routing could change")
     args = ap.parse_args()
 
     docs = {h["id"]: h for h in json.load(open(args.hunks, encoding="utf-8"))}
@@ -240,6 +241,14 @@ def main():
                       "mode change or an unusual name): see Not covered.")
     if args.checks_failed:
         alerts.append("The skill validators failed: see Validation below.")
+    routing = []
+    if args.routing:
+        with open(args.routing, encoding="utf-8") as f:
+            routing = [clean(line, 200) for line in f if line.strip()]
+    if routing:
+        alerts.append("This sync could change which skill an agent picks ("
+                      + "; ".join(routing[:10])
+                      + "). Run the Skill routing workflow on this branch before merging.")
     if problem:
         alerts.append(f"Couldn't read the agent's pairing ({problem}), so every change is "
                       "under Not covered.")

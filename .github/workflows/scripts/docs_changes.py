@@ -91,8 +91,10 @@ def with_snippets(page, repo, rev):
 
 
 def cited_pages(only=None):
-    """Map each cited docs URL (without fragment) to the skills citing it."""
-    pages = {}
+    """Map each cited docs URL (without fragment) to the skills citing it, and
+    each URL that is a skill's source_url to that skill (a hint at which skill
+    owns the page's topic)."""
+    pages, sources = {}, {}
     for skill in discover_skills():
         if only and skill["name"] != only:
             continue
@@ -101,7 +103,9 @@ def cited_pages(only=None):
             continue
         meta = data.get("metadata") or {}
         urls = [meta.get("source_url")] + list(meta.get("supplementary_urls") or [])
-        for url in filter(None, urls):
+        for i, url in enumerate(urls):
+            if not url:
+                continue
             url = url.split("#")[0]
             if not url.startswith(DOCS_SITE):
                 continue
@@ -109,7 +113,15 @@ def cited_pages(only=None):
             if (rel + "/").startswith(VOLATILE_PREFIXES):
                 continue
             pages.setdefault(url, set()).add(skill["name"])
-    return pages
+            if i == 0:
+                sources.setdefault(url, set()).add(skill["name"])
+    return pages, sources
+
+
+def skill_list(skills, sources=()):
+    """`a` (source), `b`, ...: the skills citing a page, marking any whose
+    source_url it is."""
+    return ", ".join(f"`{s}`" + (" (source)" if s in sources else "") for s in sorted(skills))
 
 
 def main():
@@ -126,7 +138,7 @@ def main():
     base = git(repo, "rev-parse", "--verify", f"{args.base}^{{commit}}").strip()
     head = git(repo, "rev-parse", "--verify", f"{args.to}^{{commit}}").strip()
 
-    pages = cited_pages(args.skill)
+    pages, sources = cited_pages(args.skill)
     if args.skill and not pages:
         sys.exit(f"skill {args.skill!r} not found or cites no docs pages")
 
@@ -137,10 +149,12 @@ def main():
             broken.append((url, skills))
             continue
         for path in with_snippets(page, repo, head):
-            entry = by_path.setdefault(path, {"urls": set(), "skills": set(), "is_page": False})
+            entry = by_path.setdefault(
+                path, {"urls": set(), "skills": set(), "sources": set(), "is_page": False})
             entry["is_page"] |= path == page
             entry["urls"].add(url)
             entry["skills"] |= skills
+            entry["sources"] |= sources.get(url, set())
 
     changed = git(repo, "diff", "--name-only", base, head, "--", *by_path).split()
 
@@ -150,15 +164,14 @@ def main():
         for path in changed:
             e = by_path[path]
             urls = ", ".join(sorted(e["urls"]))
-            skills = ", ".join(f"`{s}`" for s in sorted(e["skills"]))
-            lines.append(f"- `{path}` ({urls}): cited by {skills}")
+            lines.append(f"- `{path}` ({urls}): cited by {skill_list(e['skills'], e['sources'])}")
         lines.append("")
     else:
         lines += ["No cited page changed.", ""]
     if broken:
         lines += ["### Cited URLs with no docs page", ""]
         for url, skills in broken:
-            lines.append(f"- {url}: cited by " + ", ".join(f"`{s}`" for s in sorted(skills)))
+            lines.append(f"- {url}: cited by {skill_list(skills, sources.get(url, set()))}")
         lines.append("")
     sys.stdout.write("\n".join(lines))
 
