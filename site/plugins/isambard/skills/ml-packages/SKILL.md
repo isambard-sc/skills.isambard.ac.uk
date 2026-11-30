@@ -12,8 +12,9 @@ description: >
   the BriCS interactive chatbot and protein design tutorials. Use this skill
   whenever a user wants to install or use PyTorch, TensorFlow, JAX,
   transformers, flash-attn, vLLM, AlphaFold or ColabFold on Isambard-AI, or
-  hits "torch.cuda.is_available() is False", missing aarch64 wheels or slow
-  flash-attn builds — even if they don't name the package page.
+  hits "torch.cuda.is_available() is False", no aarch64 build of one of
+  these frameworks or slow flash-attn builds, even without naming the
+  package. Other packages lacking aarch64 wheels: use the python skill.
 license: >
   CC-BY-SA-4.0. Markdown/image content derived from
   https://docs.isambard.ac.uk/, © 2024 University of Bristol.
@@ -23,7 +24,7 @@ compatibility: >
   uv or Apptainer as used.
 metadata:
   author: isambard-sc
-  version: "1.0"
+  version: "1.1"
   source_url: https://docs.isambard.ac.uk/user-documentation/applications/ML-packages/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/applications/alphafold/

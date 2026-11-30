@@ -8,7 +8,9 @@ description: >
   multi-node jobs, hybrid MPI/OpenMP jobs, partitions, QOS limits, the Isambard-AI
   Phase 2 interactive reservation, scheduler flexibility (--time-min, --nodes range),
   --exclusive, sacct, polling intervals, job accounting, or why a job is stuck in
-  PENDING, failing, or hitting resource limits.
+  PENDING, failing, or hitting resource limits. Also use it for scripts or
+  loops that wait for a job to finish, poll or monitor its state, or run
+  something once it completes.
   Also trigger for questions about acceptable use of the Slurm queue, what PENDING reasons
   mean, how to chain jobs, or how to debug a running job — even if the user doesn't
   explicitly say "Slurm".
@@ -18,7 +20,7 @@ compatibility: >
   commands, and the scheduler environment.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/slurm/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-advanced/
