@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Validate every SKILL.md against the rules documented in
 .github/agents/skills-agent.md: its directory name must match the
-frontmatter `name`, and the required frontmatter fields must be present
-and non-empty.
+frontmatter `name`, the required frontmatter fields must be present
+and non-empty, and fields must fit the AgentSkills specification's length
+limits (https://agentskills.io/specification), which tools such as
+skillscope enforce.
 """
 
 import os
@@ -12,6 +14,7 @@ from skills_lib import discover_skills, load_frontmatter, report_and_exit
 
 REQUIRED_TOP_LEVEL = ["name", "description", "license"]
 REQUIRED_METADATA = ["author", "version", "source_url"]
+MAX_LENGTHS = {"name": 64, "description": 1024, "compatibility": 500}
 
 
 def check(skill):
@@ -31,6 +34,14 @@ def check(skill):
     for key in REQUIRED_TOP_LEVEL:
         if not data.get(key):
             errors.append(f"{path}: missing or empty required field '{key}'")
+
+    for key, limit in MAX_LENGTHS.items():
+        value = data.get(key)
+        if isinstance(value, str) and len(value) > limit:
+            errors.append(
+                f"{path}: '{key}' is {len(value)} characters; "
+                f"the limit is {limit}"
+            )
 
     metadata = data.get("metadata")
     if not isinstance(metadata, dict):
