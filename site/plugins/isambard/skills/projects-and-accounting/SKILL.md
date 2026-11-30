@@ -142,7 +142,8 @@ can't be topped up by BriCS.
 - Every member can submit jobs that spend the project's node hours. There is
   no per-member limit or permission; the only control is membership.
 - To query a charge, the Project Lead or a Project Co-Lead raises a ticket at
-  https://support.isambard.ac.uk with the project and the specific charge.
+  https://support.isambard.ac.uk with the project and the specific charge
+  (see the `getting-support` skill).
 
 ## Which portal?
 
@@ -244,6 +245,10 @@ Project Lead.
 | Award still "Pending" | Up to 5 working days after any embargo; the Project Lead follows up with the allocator (see the `login` skill). |
 
 ## Further Reading
+
+Related skills: `slurm` (what a job requests and reserves), `storage`
+(quotas and retention), `data-transfer` (copying data off before project
+end), `login` (joining a project), `getting-support`.
 
 - Accounting: https://docs.isambard.ac.uk/user-documentation/guides/accounting/
 - Managing awards and projects: https://docs.isambard.ac.uk/user-documentation/guides/manage_project/

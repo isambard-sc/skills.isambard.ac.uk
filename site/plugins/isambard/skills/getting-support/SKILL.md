@@ -134,12 +134,16 @@ existing ticket.
 | User can't submit a ticket | Confirm they are a member of an active project; helpdesk access requires this |
 | User has multiple unrelated issues | Open a separate ticket for each one |
 | User asks the agent to write or submit the ticket | Decline; help them collect commands, errors and job IDs, then have them write it in their own words |
-| Slurm job is PENDING with reason `None` | Not a fault — the job is queued and no support request is needed |
+| Slurm job is PENDING with reason `None` | Not a fault — the job is queued and no support request is needed (see the `slurm` skill for other PENDING reasons) |
 | User reports something that looks systemic (many users affected) | Check https://status.isambard.ac.uk first — it may already be tracked |
 | User wants to know if others are affected | Point them to Known Issues and Service Status rather than speculating |
 | User wants help installing or debugging their own third-party software | BriCS support cannot help with installation or use of user software — point them to relevant guides/tutorials first; only raise a ticket if the problem looks like a platform issue |
 
 ## Further Reading
+
+Related skills: `slurm` (job errors and PENDING reasons), `login` (access and
+SSH problems), `storage` (quotas and a full `$HOME`), `projects-and-accounting`
+(node hours, charges and project membership).
 
 - Getting Support: https://docs.isambard.ac.uk/getting_support/
 - Service Status: https://status.isambard.ac.uk

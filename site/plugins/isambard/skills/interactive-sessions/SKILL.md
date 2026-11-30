@@ -313,6 +313,10 @@ gives a `https://vscode.dev/tunnel/<NAME>/...` link.
 
 ## Further Reading
 
+Related skills: `slurm` (batch jobs and the `interactive` reservation),
+`login` (SSH and Clifton), `python` and `ml-packages` (kernels and
+environments), `getting-support`.
+
 - JupyterHub: https://docs.isambard.ac.uk/user-documentation/guides/jupyterhub/
 - Jupyter on a compute node: https://docs.isambard.ac.uk/user-documentation/guides/jupyter/
 - VS Code: https://docs.isambard.ac.uk/user-documentation/guides/vscode/

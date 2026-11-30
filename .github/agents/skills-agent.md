@@ -73,6 +73,23 @@ Required sections (add in this order where applicable):
 
 Skill files must use fenced code blocks (triple backticks with language hint) for all command and script examples.
 
+### Linking to other skills
+
+Each fact lives in one skill, the one that owns the topic. Other skills don't
+copy it; they do one of three things:
+
+- **Link to it** where an agent would need it: "see the `storage` skill".
+  Refer to skills by name, not by docs URL, so the agent loads the skill.
+- **Give one line and a link,** for a critical rule that matters in that
+  skill's own workflow (e.g. "the public directory is world-readable" in
+  `data-transfer`). No numbers, commands or explanation: those stay with the
+  owner, so they can't drift.
+- **Say nothing,** when the topic isn't relevant there.
+
+Start the Further Reading (or Related Resources) section with a
+`Related skills:` line naming the skills an agent is most likely to need next,
+each with a few words on why. Docs URLs stay in that section.
+
 Keep `SKILL.md` under 500 lines. Move detailed reference material to `references/` files if needed.
 
 ---

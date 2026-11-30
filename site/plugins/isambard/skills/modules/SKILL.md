@@ -51,7 +51,7 @@ before suggesting one — several are not on Isambard 3:
 | `brics/emacs` | Emacs text editor | ✓ | ✓ | ✓ |
 | `brics/nano` | nano text editor | ✓ | ✓ | — |
 | `brics/tmux` | tmux terminal multiplexer — reload the module when restarting a terminal; sessions persist | ✓ | ✓ | ✓ |
-| `brics/nccl` | **Required for multi-node GPU workflows.** Provides NCCL (built against `libfabric`) and the NCCL AWS-OFI plugin for Slingshot high-speed network support | ✓ | ✓ | — |
+| `brics/nccl` | **Required for multi-node GPU workflows.** Provides NCCL (built against `libfabric`) and the NCCL AWS-OFI plugin for Slingshot high-speed network support (see the `nccl` skill) | ✓ | ✓ | — |
 | `brics/apptainer-multi-node` | Support for multi-node Apptainer jobs — see the [Apptainer multi-node docs](https://docs.isambard.ac.uk/user-documentation/guides/containers/apptainer-multi-node/) | ✓ | ✓ | — |
 
 ---
@@ -159,7 +159,7 @@ nvfortran --version
 # All target: linuxarm64, aarch64, neoverse-v2
 ```
 
-> **Note:** Loading only `module load nvidia` does **not** load MPI libraries automatically. For MPI, load a full `PrgEnv` instead, or see the [MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/).
+> **Note:** Loading only `module load nvidia` does **not** load MPI libraries automatically. For MPI, load a full `PrgEnv` instead, or see the `mpi` skill.
 
 ---
 
@@ -189,7 +189,8 @@ module load cudatoolkit
 nsys profile ./a.out
 ```
 
-Full docs: [NVIDIA Nsight Systems User Guide](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
+Full docs: [NVIDIA Nsight Systems User Guide](https://docs.nvidia.com/nsight-systems/UserGuide/index.html).
+For the CUDA toolkit itself, see the `cuda` skill.
 
 ---
 
@@ -205,11 +206,14 @@ Full docs: [NVIDIA Nsight Systems User Guide](https://docs.nvidia.com/nsight-sys
 | Multi-node GPU jobs | `module load brics/nccl` |
 | Profile with Cray tools | `module load perftools-base` → `pat_run` |
 | Profile with NVIDIA tools | `module load cudatoolkit` → `nsys` |
-| Spack builds | See [Spack guide](https://docs.isambard.ac.uk/user-documentation/guides/spack/) for compiler config |
+| Spack builds | See the `spack` skill for compiler config |
 
 ---
 
 ## Related Resources
+
+Related skills: `mpi` (Cray MPICH), `cuda` (CUDA toolkit and NVIDIA HPC SDK),
+`nccl` (`brics/nccl`), `spack` (building software with these compilers).
 
 - [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
 - [Isambard Spack guide](https://docs.isambard.ac.uk/user-documentation/guides/spack/)

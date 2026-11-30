@@ -89,7 +89,8 @@ Each Isambard-AI node has 4 GH200s (4 GPUs, 72 CPU cores each).
 
 ## Multi-node PyTorch (DDP)
 
-Environment (uv, from the tutorial; versions are its tested pins):
+Environment (uv, from the tutorial; versions are its tested pins). For other
+frameworks and single-GPU installs, see the `ml-packages` skill.
 
 ```bash
 uv venv --seed --python=3.10
@@ -296,6 +297,10 @@ throughput. For other models, take settings from the vLLM recipes
 | Quota exceeded during training | Checkpoints and datasets: clean up and save fewer checkpoints (see the `storage` skill). |
 
 ## Further Reading
+
+Related skills: `ml-packages` (installing GPU frameworks), `nccl` (NCCL
+setup and benchmarks), `containers` (NGC images), `slurm` (job scripts),
+`storage` (where to keep checkpoints and datasets).
 
 - Distributed PyTorch training: https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-training/
 - Distributed vLLM inference: https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-inference/
