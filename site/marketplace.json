@@ -5,7 +5,7 @@
   "skills": [
     {
       "name": "BriCS Responsible AI Code",
-      "description": "Guidance for writing, reviewing, and running AI-generated code responsibly on BriCS shared HPC resources (Isambard-AI and Isambard 3), including Slurm job scripts, storage awareness, BriCS policy compliance, and safe use of AI coding agents with Isambard.",
+      "description": "Rules for using AI coding agents responsibly with BriCS facilities (Isambard-AI and Isambard 3): where an agent may run, reviewing AI-generated code before it runs, Acceptable Use Policy compliance, and which Isambard skill to use for each task.",
       "url": "https://skills.isambard.ac.uk/plugins/isambard/skills/brics-hpc-ai-code/SKILL.md"
     },
     {
