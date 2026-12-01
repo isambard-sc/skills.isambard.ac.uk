@@ -57,6 +57,7 @@ metadata:
 - `metadata.version`: increment when making significant changes
 - `metadata.source_url`: the primary docs.isambard.ac.uk URL this skill was derived from; used by the update agent to detect stale content
 - `metadata.supplementary_urls`: optional list of additional docs.isambard.ac.uk pages that contributed content to this skill
+- The docs sync (see "Checking All Skills for Staleness" in `update-skills-from-docs.md`) watches exactly the pages in `source_url` and `supplementary_urls`, so list every page the skill's content comes from, including the page behind any one-line rule it repeats from another skill. Don't list a page whose content the skill only reaches by linking to another skill: the sync would then edit this skill for changes that belong to the other
 
 ### Markdown body sections
 
@@ -182,8 +183,7 @@ When creating a new skill, complete the following steps in order:
 
 - Edit `site/plugins/<plugin-name>/skills/<skill-name>/SKILL.md` directly.
 - Increment `metadata.version` in the frontmatter for significant changes.
-- Update the `"description"` in both `marketplace.json` files if the summary changed.
-- Update the skill card description in `index.html` if the summary changed.
+- If the change alters what the skill covers, update its one-line summary in `site/marketplace.json`, its card in `site/index.html`, and its row in the `README.md` skills table. The `.claude-plugin/marketplace.json` files describe the plugin, not individual skills; leave them alone.
 - Do **not** rename or move skill files once published — existing integrations may already reference the URL.
 
 ---
