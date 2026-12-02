@@ -15,23 +15,23 @@ the environment from scratch every session.
 
 | Skill | Description | URL |
 |---|---|---|
-| [Logging In](site/plugins/isambard/skills/login/SKILL.md) | Log in to Isambard-AI, Isambard 3 and BlueCrystal 5 over SSH with Clifton. Covers first-time portal setup, the UNIX short name, SSH certificates, login node rules and limits, and common login errors | `https://skills.isambard.ac.uk/plugins/isambard/skills/login/SKILL.md` |
-| [Slurm](site/plugins/isambard/skills/slurm/SKILL.md) | Submit, monitor and manage HPC jobs on Isambard using the Slurm workload manager | `https://skills.isambard.ac.uk/plugins/isambard/skills/slurm/SKILL.md` |
-| [Python](site/plugins/isambard/skills/python/SKILL.md) | Install and manage Python environments on Isambard using Conda (Miniforge), uv, or Cray Python | `https://skills.isambard.ac.uk/plugins/isambard/skills/python/SKILL.md` |
-| [Modules](site/plugins/isambard/skills/modules/SKILL.md) | Use the modules system, Cray Programming Environments, compiler wrappers (cc, CC, ftn), GNU and NVIDIA compilers, and profiling tools on Isambard | `https://skills.isambard.ac.uk/plugins/isambard/skills/modules/SKILL.md` |
-| [Spack](site/plugins/isambard/skills/spack/SKILL.md) | Install, configure, and use Spack to build HPC software on Isambard-AI and Isambard 3, including the buildit config repository and targeting neoverse_v2 / aarch64 | `https://skills.isambard.ac.uk/plugins/isambard/skills/spack/SKILL.md` |
-| [Containers](site/plugins/isambard/skills/containers/SKILL.md) | Run containers on Isambard using Podman-HPC and Apptainer. Covers image management, GPU access, and multi-node MPI/NCCL workloads over Slingshot 11 | `https://skills.isambard.ac.uk/plugins/isambard/skills/containers/SKILL.md` |
-| [MPI](site/plugins/isambard/skills/mpi/SKILL.md) | Use MPI on Isambard with Cray MPICH or OpenMPI. Covers PMI types, srun --mpi flags, Slingshot 11 performance, and why mpirun/mpiexec must not be used | `https://skills.isambard.ac.uk/plugins/isambard/skills/mpi/SKILL.md` |
-| [NCCL](site/plugins/isambard/skills/nccl/SKILL.md) | Use NCCL for multi-node GPU communication on Isambard-AI over Slingshot 11. Covers the brics/nccl module, aws-ofi-nccl plugin, building from source, and NCCL in containers | `https://skills.isambard.ac.uk/plugins/isambard/skills/nccl/SKILL.md` |
-| [GPUs and CUDA](site/plugins/isambard/skills/cuda/SKILL.md) | Use GPUs and CUDA on Isambard-AI (NVIDIA GH200, sm_90). Covers cudatoolkit/nvhpc modules, compiling with nvcc, and CUDA forward compatibility via NGC containers or NVIDIA HPC SDK | `https://skills.isambard.ac.uk/plugins/isambard/skills/cuda/SKILL.md` |
-| [Projects and Accounting](site/plugins/isambard/skills/projects-and-accounting/SKILL.md) | Understand node hour (NHR) accounting and manage projects on Isambard-AI and Isambard 3. Covers job charges, NHR versus GPU hours, checking budget and usage, project roles and membership, and requesting extensions | `https://skills.isambard.ac.uk/plugins/isambard/skills/projects-and-accounting/SKILL.md` |
-| [Getting Support](site/plugins/isambard/skills/getting-support/SKILL.md) | Get help with Isambard-AI and Isambard 3 through the BriCS helpdesk. Covers checking service status and known issues first, raising a support ticket, and what to include in a ticket | `https://skills.isambard.ac.uk/plugins/isambard/skills/getting-support/SKILL.md` |
+| [Logging In](site/plugins/isambard/skills/brics-login/SKILL.md) | Log in to Isambard-AI, Isambard 3 and BlueCrystal 5 over SSH with Clifton. Covers first-time portal setup, the UNIX short name, SSH certificates, login node rules and limits, and common login errors | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-login/SKILL.md` |
+| [Slurm](site/plugins/isambard/skills/brics-slurm/SKILL.md) | Submit, monitor and manage HPC jobs on Isambard using the Slurm workload manager | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-slurm/SKILL.md` |
+| [Python](site/plugins/isambard/skills/brics-python/SKILL.md) | Install and manage Python environments on Isambard using Conda (Miniforge), uv, or Cray Python | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-python/SKILL.md` |
+| [Modules](site/plugins/isambard/skills/brics-modules/SKILL.md) | Use the modules system, Cray Programming Environments, compiler wrappers (cc, CC, ftn), GNU and NVIDIA compilers, and profiling tools on Isambard | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-modules/SKILL.md` |
+| [Spack](site/plugins/isambard/skills/brics-spack/SKILL.md) | Install, configure, and use Spack to build HPC software on Isambard-AI and Isambard 3, including the buildit config repository and targeting neoverse_v2 / aarch64 | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-spack/SKILL.md` |
+| [Containers](site/plugins/isambard/skills/brics-containers/SKILL.md) | Run containers on Isambard using Podman-HPC and Apptainer. Covers image management, GPU access, and multi-node MPI/NCCL workloads over Slingshot 11 | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-containers/SKILL.md` |
+| [MPI](site/plugins/isambard/skills/brics-mpi/SKILL.md) | Use MPI on Isambard with Cray MPICH or OpenMPI. Covers PMI types, srun --mpi flags, Slingshot 11 performance, and why mpirun/mpiexec must not be used | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-mpi/SKILL.md` |
+| [NCCL](site/plugins/isambard/skills/brics-nccl/SKILL.md) | Use NCCL for multi-node GPU communication on Isambard-AI over Slingshot 11. Covers the brics/nccl module, aws-ofi-nccl plugin, building from source, and NCCL in containers | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-nccl/SKILL.md` |
+| [GPUs and CUDA](site/plugins/isambard/skills/brics-cuda/SKILL.md) | Use GPUs and CUDA on Isambard-AI (NVIDIA GH200, sm_90). Covers cudatoolkit/nvhpc modules, compiling with nvcc, and CUDA forward compatibility via NGC containers or NVIDIA HPC SDK | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-cuda/SKILL.md` |
+| [Projects and Accounting](site/plugins/isambard/skills/brics-projects-and-accounting/SKILL.md) | Understand node hour (NHR) accounting and manage projects on Isambard-AI and Isambard 3. Covers job charges, NHR versus GPU hours, checking budget and usage, project roles and membership, and requesting extensions | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-projects-and-accounting/SKILL.md` |
+| [Getting Support](site/plugins/isambard/skills/brics-getting-support/SKILL.md) | Get help with Isambard-AI and Isambard 3 through the BriCS helpdesk. Covers checking service status and known issues first, raising a support ticket, and what to include in a ticket | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-getting-support/SKILL.md` |
 | [BriCS Responsible AI Code](site/plugins/isambard/skills/brics-hpc-ai-code/SKILL.md) | Guidance for writing, reviewing, and running AI-generated code responsibly on BriCS shared HPC resources, including Slurm job scripts, storage awareness, BriCS policy compliance, and safe use of AI coding agents with Isambard | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-hpc-ai-code/SKILL.md` |
-| [Data Transfer](site/plugins/isambard/skills/data-transfer/SKILL.md) | Transfer data to, from, and between BriCS Isambard facilities using scp/rsync over SSH, and the early-access data mover S3 staging service | `https://skills.isambard.ac.uk/plugins/isambard/skills/data-transfer/SKILL.md` |
-| [Storage](site/plugins/isambard/skills/storage/SKILL.md) | Use storage on Isambard-AI and Isambard 3. Covers storage areas, quotas and checking usage, data retention, sharing data, packaging many-file datasets with SquashFS, and detecting the system with ISAMBARD_HOST | `https://skills.isambard.ac.uk/plugins/isambard/skills/storage/SKILL.md` |
-| [Interactive Sessions](site/plugins/isambard/skills/interactive-sessions/SKILL.md) | Run Jupyter and VS Code on Isambard compute nodes. Covers JupyterHub on Isambard-AI Phase 2, JupyterLab over an SSH tunnel, custom Jupyter kernels, and VS Code remote tunnels | `https://skills.isambard.ac.uk/plugins/isambard/skills/interactive-sessions/SKILL.md` |
-| [ML Packages](site/plugins/isambard/skills/ml-packages/SKILL.md) | Install and run GPU-accelerated machine learning packages on Isambard-AI. Covers PyTorch, TensorFlow, JAX, Flash-Attention and vLLM with pip, Conda or NGC containers, and AlphaFold 2 with ColabFold | `https://skills.isambard.ac.uk/plugins/isambard/skills/ml-packages/SKILL.md` |
-| [Distributed Training](site/plugins/isambard/skills/distributed-training/SKILL.md) | Train, fine-tune and serve models across GPUs and nodes on Isambard-AI. Covers multi-node PyTorch DDP with srun and NCCL, LLM pre-training with Megatron Bridge, QLoRA fine-tuning, and vLLM serving with Ray | `https://skills.isambard.ac.uk/plugins/isambard/skills/distributed-training/SKILL.md` |
+| [Data Transfer](site/plugins/isambard/skills/brics-data-transfer/SKILL.md) | Transfer data to, from, and between BriCS Isambard facilities using scp/rsync over SSH, and the early-access data mover S3 staging service | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-data-transfer/SKILL.md` |
+| [Storage](site/plugins/isambard/skills/brics-storage/SKILL.md) | Use storage on Isambard-AI and Isambard 3. Covers storage areas, quotas and checking usage, data retention, sharing data, packaging many-file datasets with SquashFS, and detecting the system with ISAMBARD_HOST | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-storage/SKILL.md` |
+| [Interactive Sessions](site/plugins/isambard/skills/brics-interactive-sessions/SKILL.md) | Run Jupyter and VS Code on Isambard compute nodes. Covers JupyterHub on Isambard-AI Phase 2, JupyterLab over an SSH tunnel, custom Jupyter kernels, and VS Code remote tunnels | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-interactive-sessions/SKILL.md` |
+| [ML Packages](site/plugins/isambard/skills/brics-ml-packages/SKILL.md) | Install and run GPU-accelerated machine learning packages on Isambard-AI. Covers PyTorch, TensorFlow, JAX, Flash-Attention and vLLM with pip, Conda or NGC containers, and AlphaFold 2 with ColabFold | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-ml-packages/SKILL.md` |
+| [Distributed Training](site/plugins/isambard/skills/brics-distributed-training/SKILL.md) | Train, fine-tune and serve models across GPUs and nodes on Isambard-AI. Covers multi-node PyTorch DDP with srun and NCCL, LLM pre-training with Megatron Bridge, QLoRA fine-tuning, and vLLM serving with Ray | `https://skills.isambard.ac.uk/plugins/isambard/skills/brics-distributed-training/SKILL.md` |
 
 ---
 
@@ -85,22 +85,22 @@ View skills provided by Isambard plugin:
   │ ⌕ Search skills…                                                                                                         │
   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   ❯ 🔒 on         isambard:brics-hpc-ai-code · plugin · ~100 tok · locked by plugin
-    🔒 on         isambard:containers · plugin · ~200 tok · locked by plugin
-    🔒 on         isambard:cuda · plugin · ~190 tok · locked by plugin
-    🔒 on         isambard:data-transfer · plugin · ~230 tok · locked by plugin
-    🔒 on         isambard:distributed-training · plugin · ~280 tok · locked by plugin
-    🔒 on         isambard:getting-support · plugin · ~110 tok · locked by plugin
-    🔒 on         isambard:interactive-sessions · plugin · ~250 tok · locked by plugin
-    🔒 on         isambard:login · plugin · ~230 tok · locked by plugin
-    🔒 on         isambard:ml-packages · plugin · ~250 tok · locked by plugin
-    🔒 on         isambard:modules · plugin · ~180 tok · locked by plugin
-    🔒 on         isambard:mpi · plugin · ~170 tok · locked by plugin
-    🔒 on         isambard:nccl · plugin · ~210 tok · locked by plugin
-    🔒 on         isambard:projects-and-accounting · plugin · ~250 tok · locked by plugin
-    🔒 on         isambard:python · plugin · ~150 tok · locked by plugin
-    🔒 on         isambard:slurm · plugin · ~190 tok · locked by plugin
-    🔒 on         isambard:spack · plugin · ~200 tok · locked by plugin
-    🔒 on         isambard:storage · plugin · ~240 tok · locked by plugin
+    🔒 on         isambard:brics-containers · plugin · ~200 tok · locked by plugin
+    🔒 on         isambard:brics-cuda · plugin · ~190 tok · locked by plugin
+    🔒 on         isambard:brics-data-transfer · plugin · ~230 tok · locked by plugin
+    🔒 on         isambard:brics-distributed-training · plugin · ~280 tok · locked by plugin
+    🔒 on         isambard:brics-getting-support · plugin · ~110 tok · locked by plugin
+    🔒 on         isambard:brics-interactive-sessions · plugin · ~250 tok · locked by plugin
+    🔒 on         isambard:brics-login · plugin · ~230 tok · locked by plugin
+    🔒 on         isambard:brics-ml-packages · plugin · ~250 tok · locked by plugin
+    🔒 on         isambard:brics-modules · plugin · ~180 tok · locked by plugin
+    🔒 on         isambard:brics-mpi · plugin · ~170 tok · locked by plugin
+    🔒 on         isambard:brics-nccl · plugin · ~210 tok · locked by plugin
+    🔒 on         isambard:brics-projects-and-accounting · plugin · ~250 tok · locked by plugin
+    🔒 on         isambard:brics-python · plugin · ~150 tok · locked by plugin
+    🔒 on         isambard:brics-slurm · plugin · ~190 tok · locked by plugin
+    🔒 on         isambard:brics-spack · plugin · ~200 tok · locked by plugin
+    🔒 on         isambard:brics-storage · plugin · ~240 tok · locked by plugin
 
   Plugin skills are managed via /plugin
 
@@ -224,7 +224,7 @@ Install the `isambard` plugin from the marketplace:
 
  Marketplace: isambard-skills
 
- Skills: 17 (containers, cuda, data-transfer, distributed-training, brics-hpc-ai-code, getting-support, interactive-sessions, login, ml-packages, modules, mpi, nccl, projects-and-accounting, python, slurm, spack, storage)
+ Skills: 17 (brics-containers, brics-cuda, brics-data-transfer, brics-distributed-training, brics-hpc-ai-code, brics-getting-support, brics-interactive-sessions, brics-login, brics-ml-packages, brics-modules, brics-mpi, brics-nccl, brics-projects-and-accounting, brics-python, brics-slurm, brics-spack, brics-storage)
 
   → Install for you (user scope)
     Install for all collaborators on this repository (project scope)

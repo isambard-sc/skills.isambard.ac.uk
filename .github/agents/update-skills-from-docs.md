@@ -20,25 +20,25 @@ The table below maps docs.isambard.ac.uk pages to their corresponding skill name
 
 | docs.isambard.ac.uk page | Skill name | Skill file | Status |
 |---|---|---|---|
-| https://docs.isambard.ac.uk/user-documentation/guides/slurm/ | `slurm` | `site/plugins/isambard/skills/slurm/SKILL.md` | ✅ exists |
-| https://docs.isambard.ac.uk/user-documentation/guides/login/ | `login` | `site/plugins/isambard/skills/login/SKILL.md` | ❌ not yet created |
+| https://docs.isambard.ac.uk/user-documentation/guides/slurm/ | `brics-slurm` | `site/plugins/isambard/skills/brics-slurm/SKILL.md` | ✅ exists |
+| https://docs.isambard.ac.uk/user-documentation/guides/login/ | `brics-login` | `site/plugins/isambard/skills/brics-login/SKILL.md` | ❌ not yet created |
 | https://docs.isambard.ac.uk/user-documentation/guides/file_transfer/ | `file-transfer` | `site/plugins/isambard/skills/file-transfer/SKILL.md` | ❌ not yet created |
-| https://docs.isambard.ac.uk/user-documentation/guides/python/ | `python` | `site/plugins/isambard/skills/python/SKILL.md` | ✅ |
-| https://docs.isambard.ac.uk/user-documentation/guides/containers/ | `containers` | `site/plugins/isambard/skills/containers/SKILL.md` | ✅ |
-| https://docs.isambard.ac.uk/user-documentation/guides/modules/ | `modules` | `site/plugins/isambard/skills/modules/SKILL.md` | ✅ |
+| https://docs.isambard.ac.uk/user-documentation/guides/python/ | `brics-python` | `site/plugins/isambard/skills/brics-python/SKILL.md` | ✅ |
+| https://docs.isambard.ac.uk/user-documentation/guides/containers/ | `brics-containers` | `site/plugins/isambard/skills/brics-containers/SKILL.md` | ✅ |
+| https://docs.isambard.ac.uk/user-documentation/guides/modules/ | `brics-modules` | `site/plugins/isambard/skills/brics-modules/SKILL.md` | ✅ |
 | https://docs.isambard.ac.uk/user-documentation/guides/jupyter/ | `jupyter` | `site/plugins/isambard/skills/jupyter/SKILL.md` | ❌ not yet created |
 | https://docs.isambard.ac.uk/user-documentation/guides/vscode/ | `vscode` | `site/plugins/isambard/skills/vscode/SKILL.md` | ❌ not yet created |
-| https://docs.isambard.ac.uk/user-documentation/guides/mpi/ | `mpi` | `site/plugins/isambard/skills/mpi/SKILL.md` | ✅ |
-| https://docs.isambard.ac.uk/user-documentation/guides/spack/ | `spack` | `site/plugins/isambard/skills/spack/SKILL.md` | ✅ |
-| https://docs.isambard.ac.uk/user-documentation/guides/nccl/ | `nccl` | `site/plugins/isambard/skills/nccl/SKILL.md` | ✅ |
+| https://docs.isambard.ac.uk/user-documentation/guides/mpi/ | `brics-mpi` | `site/plugins/isambard/skills/brics-mpi/SKILL.md` | ✅ |
+| https://docs.isambard.ac.uk/user-documentation/guides/spack/ | `brics-spack` | `site/plugins/isambard/skills/brics-spack/SKILL.md` | ✅ |
+| https://docs.isambard.ac.uk/user-documentation/guides/nccl/ | `brics-nccl` | `site/plugins/isambard/skills/brics-nccl/SKILL.md` | ✅ |
 | https://docs.isambard.ac.uk/user-documentation/guides/accounting/ | `accounting` | `site/plugins/isambard/skills/accounting/SKILL.md` | ❌ not yet created |
-| https://docs.isambard.ac.uk/getting_support/ | `getting-support` | `site/plugins/isambard/skills/getting-support/SKILL.md` | ✅ |
+| https://docs.isambard.ac.uk/getting_support/ | `brics-getting-support` | `site/plugins/isambard/skills/brics-getting-support/SKILL.md` | ✅ |
 
 ### Applications
 
 | docs.isambard.ac.uk page | Skill name | Skill file | Status |
 |---|---|---|---|
-| https://docs.isambard.ac.uk/user-documentation/applications/ML-packages/ | `ml-packages` | `site/plugins/isambard/skills/ml-packages/SKILL.md` | ❌ not yet created |
+| https://docs.isambard.ac.uk/user-documentation/applications/ML-packages/ | `brics-ml-packages` | `site/plugins/isambard/skills/brics-ml-packages/SKILL.md` | ❌ not yet created |
 | https://docs.isambard.ac.uk/user-documentation/applications/alphafold/ | `alphafold` | `site/plugins/isambard/skills/alphafold/SKILL.md` | ❌ not yet created |
 
 ### Information
