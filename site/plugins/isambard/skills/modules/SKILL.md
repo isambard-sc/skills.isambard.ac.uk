@@ -51,7 +51,7 @@ before suggesting one — several are not on Isambard 3:
 | `brics/emacs` | Emacs text editor | ✓ | ✓ | ✓ |
 | `brics/nano` | nano text editor | ✓ | ✓ | — |
 | `brics/tmux` | tmux terminal multiplexer — reload the module when restarting a terminal; sessions persist | ✓ | ✓ | ✓ |
-| `brics/nccl` | **Required for multi-node GPU workflows.** Provides NCCL (built against `libfabric`) and the NCCL AWS-OFI plugin for Slingshot high-speed network support (see the `nccl` skill) | ✓ | ✓ | — |
+| `brics/nccl` | **Required for multi-node GPU workflows.** NCCL for the Slingshot network: see the `nccl` skill | ✓ | ✓ | — |
 | `brics/apptainer-multi-node` | Support for multi-node Apptainer jobs — see the [Apptainer multi-node docs](https://docs.isambard.ac.uk/user-documentation/guides/containers/apptainer-multi-node/) | ✓ | ✓ | — |
 
 ---

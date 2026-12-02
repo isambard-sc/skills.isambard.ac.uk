@@ -14,12 +14,11 @@ compatibility: >
   environment tools such as Miniforge, pip, or uv.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/python/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/python-advanced/
     - https://docs.isambard.ac.uk/user-documentation/guides/python-troubleshooting/
-    - https://docs.isambard.ac.uk/user-documentation/guides/mpi/
 ---
 
 # Python on Isambard AI
@@ -40,8 +39,7 @@ Use:
 - Do not run `conda init`; activate Miniforge manually.
 - Always use `python3 -m pip` rather than bare `pip`.
 - Never use a plain `conda install mpi4py` (or conda OpenMPI) for multi-node MPI — it
-  bypasses Cray MPICH and the Slingshot interconnect. See *MPI libraries*
-  below and the `mpi` skill.
+  bypasses Cray MPICH and the Slingshot interconnect. See the `mpi` skill.
 
 ---
 
@@ -155,40 +153,11 @@ CC=/usr/bin/gcc-12 CXX=/usr/bin/g++-12 pip install <PACKAGE>
 
 ### MPI libraries (`mpi4py`)
 
-A plain `conda install mpi4py` bundles its own MPI runtime, which does not know about the Slingshot interconnect or the Slurm process manager, so it will not work correctly across multiple nodes.
-
-**Recommended:** use the conda-forge *external* MPICH build, which binds to the vendor Cray MPICH at run time:
-
-```bash
-conda create --name mpi4py-mpich \
-    --channel conda-forge/label/mpi-external \
-    --channel conda-forge \
-    mpi4py "mpich=*=external_*"
-```
-
-In the job script, load the Cray environment and point the dynamic linker at the Cray MPICH ABI libraries before launching with `srun`:
-
-```bash
-module reset
-module load PrgEnv-gnu
-source ~/miniforge3/bin/activate
-conda activate mpi4py-mpich
-export LD_LIBRARY_PATH="${MPICH_DIR}/lib-abi-mpich:${LD_LIBRARY_PATH:-}"
-srun python mpi_hello.py
-```
-
-**Best performance (production MPI workloads):** build `mpi4py` from source against Cray MPICH using the `cc` wrapper, in a minimal environment:
-
-```bash
-module reset
-module load PrgEnv-gnu
-conda create --name mpi4py-source python pip
-conda activate mpi4py-source
-MPICC="cc -shared" python -m pip install \
-    --force-reinstall --no-cache-dir --no-binary mpi4py mpi4py
-```
-
-Load `PrgEnv-gnu` in the job script too (no `LD_LIBRARY_PATH` change needed). Conda OpenMPI is **not** a supported configuration on Isambard — it does not work correctly with `srun`. See the [MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/) for test programs and full job scripts.
+A plain `conda install mpi4py` bundles its own MPI runtime, which does not
+know about the Slingshot interconnect or the Slurm process manager, so it
+will not work correctly across multiple nodes. Install `mpi4py` against Cray
+MPICH instead: see the `mpi` skill for the conda-forge external-MPICH build,
+the source build for best performance, and job scripts.
 
 ### Build isolation
 
@@ -259,7 +228,7 @@ For PyTorch, JAX, TensorFlow, vLLM and other GPU machine learning packages on
 | Fast installs, lockfiles, or a `pyproject.toml` project | uv |
 | Existing `pip`/`venv` workflow | `module load cray-python` + `venv` |
 | Package not on conda, no `aarch64` wheel | Build from source; set `CC`/`CXX`; try `--no-build-isolation` |
-| MPI (mpi4py) | Conda env with `mpi4py "mpich=*=external_*"` from `conda-forge/label/mpi-external`; source build with `MPICC="cc -shared"` for best performance (see the `mpi` skill) |
+| MPI (mpi4py) | Build against Cray MPICH, not a plain conda install: see the `mpi` skill |
 | GPU machine learning frameworks | See the `ml-packages` skill |
 | Checking package compatibility | Search anaconda.org filtered to `linux-aarch64`; inspect GitHub Actions workflows |
 
@@ -272,7 +241,7 @@ For PyTorch, JAX, TensorFlow, vLLM and other GPU machine learning packages on
 | `ERROR: Could not find a version that satisfies the requirement <package>` / `No matching distribution found` | No `aarch64` wheel (or none for this Python version). Check Conda (`linux-aarch64` on anaconda.org); otherwise build from source |
 | Build fails with a compiler error | Default system compiler is too old — set `CC`/`CXX` (e.g. `/usr/bin/gcc-12`, `/usr/bin/g++-12`) and retry |
 | Build can't detect a pre-installed dependency (e.g. `torch`) or ARM compiler flags | Retry with `--no-build-isolation` |
-| `mpi4py` installs but fails at runtime, or brings its own MPI | Use the conda-forge external-MPICH build (see *MPI libraries* and the `mpi` skill) |
+| `mpi4py` installs but fails at runtime, or brings its own MPI | It was installed with its own MPI runtime: see the `mpi` skill |
 | `conda: command not found` in a new session or an interactive job on a compute node | Activation doesn't persist between login and compute nodes — run `source ~/miniforge3/bin/activate` again |
 | Package installed but `import <package>` fails | Wrong environment — check `which python3` and use `python3 -m pip`, not bare `pip` |
 

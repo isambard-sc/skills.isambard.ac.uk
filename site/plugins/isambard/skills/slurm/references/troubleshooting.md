@@ -13,12 +13,11 @@ These errors appear immediately when running `sbatch` or `srun`.
 
 Either your project has reached a resource limit, or the job would exceed one of the
 [user or project limits](https://docs.isambard.ac.uk/user-documentation/information/job-scheduling/#user-and-project-limits)
-for the system (e.g. Isambard-AI Phase 2: 256 running or 512 pending + running jobs per
-user).
+for the system (see *Partitions and limits* in SKILL.md).
 
-For a resource limit: Slurm reserves credits based on **requested** resources ×
-**requested** walltime — not actual usage. The reservation is held until the job
-finishes.
+For a resource limit: queued and running jobs hold credit for their **requested**
+resources × **requested** walltime (see *QOS and Resource Limits* in
+[advanced.md](advanced.md#qos-and-resource-limits)).
 
 - Wait for running jobs to complete, then resubmit.
 - Set `--time` as close to the expected runtime as possible.

@@ -61,9 +61,10 @@ Source docs:
 - **Unused node hours are lost at the project end.** Projects are expected to
   use them evenly; hoarding them until the end causes long queues. Raise this
   with the user when a project is nearing its end with a large balance.
-- **Project data is deleted after the project ends** (30-day grace period),
-  and no storage is backed up. Jobs cannot be submitted once the project has
-  expired, so plan copying data out well before the end date.
+- **Project data is deleted after the project ends** (30-day grace period).
+  Jobs cannot be submitted once the project has expired, so plan copying data
+  out well before the end date. Nothing is backed up in the meantime (see the
+  `storage` skill).
 - **Don't invent a balance command.** Budgets and usage are documented only
   in the portals. If the user wants a number, send them to the portal.
 
