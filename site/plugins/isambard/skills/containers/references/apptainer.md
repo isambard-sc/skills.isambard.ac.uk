@@ -49,7 +49,8 @@ apptainer shell image.sif
 
 `$HOME` is bind-mounted into the container by default — files created inside persist on the host.
 See [Apptainer bind paths docs](https://docs.sylabs.io/guides/latest/user-guide/bind_paths_and_mounts.html)
-for customising mounts.
+for customising mounts. To mount a SquashFS dataset image, see the `storage`
+skill.
 
 ---
 

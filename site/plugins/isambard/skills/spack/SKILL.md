@@ -33,9 +33,9 @@ architecture and interconnect.
 > have been tested by BriCS. Known issues will be listed in the
 > [upstream docs](https://docs.isambard.ac.uk/user-documentation/guides/spack/) as they are reported.
 
-**Prerequisites:** Familiarity with [modules](https://docs.isambard.ac.uk/user-documentation/guides/modules/),
-[MPI](https://docs.isambard.ac.uk/user-documentation/guides/mpi/), and
-[system specs](https://docs.isambard.ac.uk/specs/) (especially the Slingshot 11 interconnect).
+**Prerequisites:** Familiarity with modules (see the `modules` skill), MPI (see
+the `mpi` skill), and [system specs](https://docs.isambard.ac.uk/specs/)
+(especially the Slingshot 11 interconnect).
 
 ## Critical Rules
 
@@ -262,6 +262,9 @@ spack env deactivate
 ---
 
 ## Further Resources
+
+Related skills: `modules` (compilers and programming environments), `mpi`
+(Cray MPICH and Slingshot 11).
 
 - [Spack documentation](https://spack.readthedocs.io)
 - [Spack tutorial](https://spack-tutorial.readthedocs.io)

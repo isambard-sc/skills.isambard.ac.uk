@@ -64,8 +64,8 @@ below to run applications requiring a newer CUDA than the driver natively suppor
 
 **Applications that bundle their own CUDA runtime** (e.g. PyTorch installed via conda or
 NGC containers) work without any additional module loading. See the
-[Distributed PyTorch Training tutorial](https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-training/)
-for an example.
+`ml-packages` skill for installing GPU frameworks and the `distributed-training`
+skill for an example across GPUs and nodes.
 
 **Applications that require the system CUDA toolkit** (compiling CUDA code, using NVIDIA
 compilers or libraries explicitly) — load a module first.
@@ -172,8 +172,7 @@ Key NGC base images (use `linux/arm64` / `aarch64` tags):
 | `nvcr.io/nvidia/pytorch:<tag>-py3` | PyTorch, CUDA, cuDNN, NCCL, APEX | Deep learning training/inference |
 
 Check [NGC Catalog](https://catalog.ngc.nvidia.com/) for latest tags.
-See the [containers guide](https://docs.isambard.ac.uk/user-documentation/guides/containers/)
-for aarch64 image selection and multi-node setup.
+See the `containers` skill for aarch64 image selection and multi-node setup.
 
 ### Option 2: NVIDIA HPC SDK (bare-metal install)
 
@@ -267,6 +266,10 @@ CUDA path. Re-export `LD_LIBRARY_PATH` with the compat entry at the front.
 ---
 
 ## Related Resources
+
+Related skills: `containers` (NGC images with Apptainer and Podman-HPC),
+`modules` (compilers and Nsight profilers), `nccl` (multi-node GPU
+communication), `ml-packages` (GPU machine learning frameworks).
 
 - [NVIDIA CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
 - [NVIDIA HPC SDK documentation](https://docs.nvidia.com/hpc-sdk/)

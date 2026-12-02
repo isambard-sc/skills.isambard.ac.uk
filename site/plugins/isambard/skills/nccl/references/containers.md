@@ -13,8 +13,8 @@ module, which injects the host NCCL and `aws-ofi-nccl` into the container automa
 module load brics/apptainer-multi-node
 ```
 
-Then follow the [Apptainer Multi-node guide](https://docs.isambard.ac.uk/user-documentation/guides/containers/apptainer-multi-node/)
-to run `nccl-tests`. No custom NCCL build required.
+Then follow the Apptainer multi-node steps in the `containers` skill to run
+`nccl-tests`. No custom NCCL build required.
 
 ---
 

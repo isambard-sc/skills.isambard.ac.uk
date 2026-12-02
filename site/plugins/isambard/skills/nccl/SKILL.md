@@ -157,6 +157,8 @@ Use Apptainer for containerised NCCL workloads (the docs' recommended engine). S
 - The full Apptainer definition file and Slurm build/benchmark job scripts
 
 Read this file when the user is running containerised GPU workloads across multiple nodes.
+For containers in general (Podman-HPC, Apptainer, pulling and building images),
+see the `containers` skill.
 
 ---
 
@@ -176,6 +178,10 @@ Read this file when the user is running containerised GPU workloads across multi
 ---
 
 ## Related Resources
+
+Related skills: `containers` (Apptainer and Podman-HPC), `distributed-training`
+(PyTorch and vLLM across GPUs and nodes), `mpi`, `modules` (`brics/nccl` and
+other modules), `cuda`.
 
 - [Official NCCL documentation](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html)
 - [NCCL environment variable reference](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html)

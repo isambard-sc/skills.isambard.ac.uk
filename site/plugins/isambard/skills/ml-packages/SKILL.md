@@ -169,9 +169,8 @@ apptainer run --nv e4s-cuda90-aarch64-25.06.4.sif
 # Apptainer> source /py3.10-vllm/bin/activate
 ```
 
-For serving models across GPUs and nodes see the distributed inference
-tutorial:
-https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-inference/
+For serving models across GPUs and nodes, see the `distributed-training`
+skill.
 
 ## AlphaFold 2 with ColabFold
 
@@ -308,6 +307,11 @@ without moving it to `cuda` leaves the GPU idle.
 | JAX reports `cpu` backend | Not on a GPU node, or `jax[cuda12]` not installed. |
 
 ## Further Reading
+
+Related skills: `python` (environments and packages without aarch64 wheels),
+`distributed-training` (training and serving across GPUs and nodes),
+`containers` (NGC and E4S images), `interactive-sessions` (Jupyter on a
+compute node).
 
 - ML packages: https://docs.isambard.ac.uk/user-documentation/applications/ML-packages/
 - AlphaFold: https://docs.isambard.ac.uk/user-documentation/applications/alphafold/
