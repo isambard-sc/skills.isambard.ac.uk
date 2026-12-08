@@ -273,8 +273,8 @@ the `slurm` skill).
 - VS Code (or a similar IDE) over SSH to a login node is allowed for
   lightweight work such as editing, as long as it isn't running
   compute-intensive or long-running processes in the background. For heavier
-  work, run VS Code on a compute node:
-  https://docs.isambard.ac.uk/user-documentation/guides/vscode/
+  work, run VS Code on a compute node (see the `interactive-sessions`
+  skill).
 
 ### Environment
 
@@ -332,6 +332,10 @@ Isambard-AI Phase 2 `interactive` reservation or a batch job (see the
 `slurm` skill).
 
 ## Further Reading
+
+Related skills: `interactive-sessions` (Jupyter and VS Code on compute nodes),
+`slurm` (moving work to compute nodes), `storage` (a full `$HOME` blocking
+SSH), `brics-hpc-ai-code` (AI agents and Isambard), `getting-support`.
 
 - Log in: https://docs.isambard.ac.uk/user-documentation/guides/login/
 - Setup tutorial: https://docs.isambard.ac.uk/user-documentation/tutorials/setup/

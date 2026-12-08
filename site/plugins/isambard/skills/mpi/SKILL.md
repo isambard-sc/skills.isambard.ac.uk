@@ -65,7 +65,8 @@ module load PrgEnv-gnu    # recommended
 module load PrgEnv-cray
 ```
 
-After loading, verify the MPI link flags:
+For the programming environments and compiler wrappers in general, see the
+`modules` skill. After loading, verify the MPI link flags:
 
 ```bash
 # With PrgEnv-gnu
@@ -132,8 +133,7 @@ srun --mpi=pmix ./mpi_app
 ## Installing a Different MPI Version
 
 The system Cray MPICH is recommended for performance. You may build your own MPI from
-source, or use conda (set up Miniforge first — see the
-[Python/Conda guide](https://docs.isambard.ac.uk/user-documentation/guides/python/)).
+source, or use conda (set up Miniforge first — see the `python` skill).
 
 > **A plain conda MPI install will not run across multiple nodes.** Installing `mpich`
 > or `openmpi` directly from conda-forge (e.g.
@@ -320,9 +320,15 @@ mpirun --prtemca ras slurm --prtemca plm slurm \
 | MPI in containers (Podman-HPC) | `--openmpi-pmi2` flag + `srun --mpi=pmi2` |
 | MPI in containers (Apptainer) | `module load brics/apptainer-multi-node` + `source /host/adapt.sh` |
 
+For MPI inside containers, see the `containers` skill.
+
 ---
 
 ## Related Resources
+
+Related skills: `python` (Miniforge and Conda environments), `modules`
+(programming environments and compilers), `containers` (MPI in containers),
+`nccl` (GPU collectives), `slurm` (job scripts).
 
 - [Isambard Known Issues](https://docs.isambard.ac.uk/service-status/known_issues/)
 - [Isambard Advanced Python guide](https://docs.isambard.ac.uk/user-documentation/guides/python-advanced/) — conda and `mpi4py`

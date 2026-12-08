@@ -68,7 +68,9 @@ To achieve full Slingshot 11 performance, the host's MPI and NCCL libraries must
 - **CPU workloads (MPI only):** Use host MPI via `/host/openmpi`
 - **GPU workloads (MPI + NCCL):** Use both; build against `NCCL_HOME=/host/nccl MPI_HOME=/host/openmpi`
 
-The mechanism differs between engines — see the reference files below.
+The mechanism differs between engines — see the reference files below. For
+NCCL setup, tuning and the nccl-tests routes, see the `nccl` skill; for MPI
+outside containers, see the `mpi` skill.
 
 ---
 
@@ -145,6 +147,10 @@ and apply its current advice, particularly when:
 ---
 
 ## Related Resources
+
+Related skills: `nccl` (NCCL in and out of containers), `mpi` (Cray MPICH and
+`srun --mpi`), `storage` (where to keep images, and mounting SquashFS
+datasets), `distributed-training` (torchrun in NGC containers).
 
 - [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
 - [Isambard NCCL guide](https://docs.isambard.ac.uk/user-documentation/guides/nccl/)

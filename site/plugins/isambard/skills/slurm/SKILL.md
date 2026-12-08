@@ -42,7 +42,7 @@ resources become available.
 
 - Never poll `squeue`, `sinfo`, or any scheduler status command in a tight loop.
 - Always submit jobs with `sbatch` or launch commands with `srun`; do not use `mpirun`
-  or `mpiexec` on Isambard.
+  or `mpiexec` on Isambard (see the `mpi` skill).
 - Always set explicit `--time`, `--nodes`, and `--gpus` when applicable.
 - Use `--exclusive` only when the workload truly requires an entire node.
 - Do not request GPUs on Isambard 3 Grace. On Isambard 3 MACS, GPUs exist only on the
@@ -101,7 +101,7 @@ Common job states: `R` = running, `PD` = pending, `CG` = completing, `F` = faile
 ### Two common mistakes
 
 - **Resources spread across nodes:** Always include `--nodes=1` for single-node jobs. Without it, Slurm may draw GPUs or tasks from multiple nodes.
-- **Accidental node reservation:** `--exclusive` as an `#SBATCH` directive reserves an entire node regardless of actual usage. You are charged for the whole node. Use only when your workload genuinely requires it.
+- **Accidental node reservation:** `--exclusive` as an `#SBATCH` directive reserves an entire node regardless of actual usage. You are charged for the whole node. Use only when your workload genuinely requires it. See the `projects-and-accounting` skill for how jobs are charged.
 
 ### Batch jobs (`sbatch`)
 
@@ -162,7 +162,8 @@ squeue --me --partition=interactive   # reservation jobs are hidden from plain s
 - Billed at a 50% premium: 1 node-hour is charged as 1.5 NHR.
 - Never add `--partition`. Never use it for long-running or high-throughput work.
 
-See `references/advanced.md` for details.
+See `references/advanced.md` for details. For Jupyter or VS Code on a compute
+node, see the `interactive-sessions` skill.
 
 ### Running multiple tasks in parallel
 
@@ -256,6 +257,8 @@ See **`references/troubleshooting.md`** for a full symptom → cause → fix ref
 - Job shows `COMPLETED` but results are missing or wrong
 
 Read this file when a user is asking why their job won't start, is failing, or is behaving unexpectedly.
+If the problem persists after these checks, see the `getting-support` skill
+before suggesting a ticket.
 
 ---
 
@@ -282,6 +285,10 @@ Read this file when a user is asking why their job won't start, is failing, or i
 ---
 
 ## Related Resources
+
+Related skills: `interactive-sessions` (Jupyter and VS Code on compute nodes),
+`mpi` (multi-node MPI launch), `storage` (where to write job output),
+`projects-and-accounting` (node hour charges), `getting-support`.
 
 - [Isambard job scheduling page](https://docs.isambard.ac.uk/user-documentation/information/job-scheduling/)
 - [Isambard acceptable use policy](https://docs.isambard.ac.uk/policies/acceptable_use/)

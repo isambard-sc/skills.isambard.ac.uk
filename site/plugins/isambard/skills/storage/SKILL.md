@@ -230,7 +230,7 @@ architectures); use virtual environments instead.
 | Symptom | Cause and fix |
 |---|---|
 | "Disk quota exceeded" or writes fail with space left | Space or inode quota reached. Check with `lfs quota` (or `du -xsh $HOME` on Isambard-AI Phase 2). For many small files, package them with SquashFS. |
-| Can't log in over SSH | `$HOME` may be full. The user contacts the BriCS helpdesk (https://support.isambard.ac.uk) with a list of files to delete or move. |
+| Can't log in over SSH | `$HOME` may be full. The user contacts the BriCS helpdesk (https://support.isambard.ac.uk; see the `getting-support` skill) with a list of files to delete or move. |
 | Files gone from `$SCRATCHDIR` on Isambard 3 | Deleted after 60 days without access. They can't be recovered. |
 | Slow I/O over many small files | Metadata load on the parallel filesystem. Use SquashFS. |
 | Can't read a project member's files | Owner fixes permissions with `chmod`; if they've left, the Project Lead asks support. |
@@ -239,6 +239,10 @@ architectures); use virtual environments instead.
 | Need more space | The allocator decides quotas, not BriCS. |
 
 ## Further Reading
+
+Related skills: `data-transfer` (copying data on and off),
+`projects-and-accounting` (project end and quotas), `containers` (where to
+keep images), `getting-support`.
 
 - Storage spaces: https://docs.isambard.ac.uk/user-documentation/information/system-storage/
 - Packaging datasets with SquashFS: https://docs.isambard.ac.uk/user-documentation/tutorials/datasets-in-squashfs/

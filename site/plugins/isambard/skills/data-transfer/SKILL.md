@@ -58,7 +58,7 @@ user runs themselves.
 - ⚠️ **No storage is backed up.** Never let a user assume any Isambard
   storage area is durable or recoverable. Proactively raise data
   egress/backup planning for a whole-project timeline, not just at the end —
-  see the warning above.
+  see the warning above and the `storage` skill.
 - ⚠️ **The data mover is early access.** Only suggest it to a user who has
   confirmed they have been granted access. Its endpoints, configuration, and
   behaviour may change without notice, and it is under active development —
@@ -67,7 +67,7 @@ user runs themselves.
   are resource-limited (on Isambard-AI, the equivalent of one CPU core,
   4 GiB of memory, and 500 tasks); a large `scp`/`rsync`/`rclone` copy
   started there is likely to be killed by the out-of-memory killer. Submit it as a Slurm job
-  instead.
+  instead (see the `login` skill for login-node limits).
 - ⚠️ Never put private or sensitive data in project public shared storage
   (`$PROJECTDIR_PUBLIC`, `/projects/public/PROJECT`) — every user on the
   facility can read it, even if it is only there briefly. Use
@@ -84,11 +84,12 @@ user runs themselves.
   project has expired, jobs can no longer be submitted from it (so large
   Slurm-based transfers are unavailable), leaving only slow login-node
   transfers during the 30-day grace period — or a job run from a still-active
-  project that pulls the data across.
+  project that pulls the data across. See the `projects-and-accounting` skill
+  for what happens at project end.
 - No specific graphical file-transfer client is documented as officially
   supported. If a user wants a GUI, point them to VS Code or Jupyter
-  notebooks as the documented way to browse/edit remote files without a
-  separate transfer step.
+  notebooks (see the `interactive-sessions` skill) as the documented way to
+  browse/edit remote files without a separate transfer step.
 
 ---
 
@@ -97,7 +98,7 @@ user runs themselves.
 For the vast majority of transfers — to/from a local machine, or between
 projects on the same facility — use `scp` or `rsync` over SSH. This is the
 default, fully supported method and requires no extra setup beyond the SSH
-access already configured via `clifton` (see the Isambard login guide).
+access already configured via `clifton` (see the `login` skill).
 
 The data mover service is a newer, early-access alternative. It provides
 token-authenticated access to on-premise S3 object storage that acts as a
@@ -399,6 +400,10 @@ suggestions via a service desk ticket titled with a **`DATAMOVER`** prefix.
 ---
 
 ## Further Reading
+
+Related skills: `storage` (storage areas, backups and retention), `login`
+(Clifton and login-node limits), `slurm` (transfer jobs),
+`projects-and-accounting` (project end), `getting-support`.
 
 - [File Transfer guide](https://docs.isambard.ac.uk/user-documentation/guides/file_transfer/)
 - [Data mover tutorial (early access)](https://docs.isambard.ac.uk/user-documentation/tutorials/data-mover/)
