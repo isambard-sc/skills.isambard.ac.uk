@@ -51,16 +51,22 @@ def load_notes():
 
 
 def outcome(runs):
-    """Collapse one case's repeat runs into its most common result.
+    """Collapse one case's repeat runs into one result.
 
     Returns (expected, observed, graded runs, correct runs). Errored runs say
-    nothing about routing, so they are left out of both counts.
+    nothing about routing, so they are left out of both counts. `observed` is
+    where the prompt most often went when it went wrong, so a prompt that
+    passes in most runs is still filed under the skill that took it; when no
+    graded run failed, it is the expected skill.
     """
+    expected = runs[0]["expect"]
     graded = [c for c in runs if c["verdict"] != "error"]
-    if not graded:
-        return runs[0]["expect"], None, 0, 0
-    observed = Counter(c["observed"] for c in graded).most_common(1)[0][0]
-    return runs[0]["expect"], observed, len(graded), sum(c["passed"] for c in graded)
+    failed = [c for c in graded if not c["passed"]]
+    if failed:
+        observed = Counter(c["observed"] for c in failed).most_common(1)[0][0]
+    else:
+        observed = expected
+    return expected, observed, len(graded), sum(c["passed"] for c in graded)
 
 
 def short(text, limit=140):
@@ -74,18 +80,32 @@ def render(meta, runs, baseline, notes):
     graded = {cid: r for cid, r in results.items() if r[2]}
     stable_pass = [cid for cid, r in graded.items() if r[3] == r[2]]
     repeats = max(len(c) for c in runs.values())
-    errored = len(results) - len(graded)
+    errored_runs = sum(
+        c["verdict"] == "error" for cases in runs.values() for c in cases
+    )
+    ungraded = len(results) - len(graded)
 
     lines.append("## Skill routing")
     lines.append("")
     lines.append(
         f"**{len(stable_pass)} of {len(graded)} prompts routed to the right "
-        f"skill** in every run ({meta.get('harness', 'unknown harness')}, "
+        f"skill** in every graded run ({meta.get('harness', 'unknown harness')}, "
         f"model `{meta.get('model', 'unknown')}`, {repeats} run"
-        f"{'s' if repeats != 1 else ''} per prompt"
-        + (f", {errored} errored and not graded" if errored else "")
-        + ")."
+        f"{'s' if repeats != 1 else ''} per prompt)."
     )
+    if errored_runs:
+        lines += [
+            "",
+            f"**Warning:** {errored_runs} run{'s' if errored_runs != 1 else ''} "
+            f"errored and {'were' if errored_runs != 1 else 'was'} not graded"
+            + (
+                f"; {ungraded} prompt{'s' if ungraded != 1 else ''} had no "
+                f"graded run at all"
+                if ungraded else ""
+            )
+            + ". Results for those prompts rest on fewer runs; see the "
+            "skillscope report for the errors.",
+        ]
 
     if baseline:
         base = {cid: outcome(cases) for cid, cases in baseline.items()}
