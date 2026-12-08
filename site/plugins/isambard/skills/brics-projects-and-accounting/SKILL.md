@@ -1,5 +1,5 @@
 ---
-name: projects-and-accounting
+name: brics-projects-and-accounting
 description: >
   Guide for BriCS Isambard projects and node hour accounting (Isambard-AI and
   Isambard 3). Covers what a node hour (NHR) is and how a job's charge is
@@ -122,7 +122,7 @@ can't be topped up by BriCS.
 - Slurm reserves credit using the **requested** resources and `--time`, so
   large job arrays with long `--time` values can block new submissions even
   while the project appears to be within its allocation. Requesting a
-  realistic `--time` helps. See the `slurm` skill for the fixes.
+  realistic `--time` helps. See the `brics-slurm` skill for the fixes.
 - Running jobs are never killed for lack of NHR, even if the balance goes
   negative.
 - Login nodes stay available, e.g. to copy data off.
@@ -151,7 +151,7 @@ created directly on the **BriCS Portal**.
 
 | Task | Portal |
 |---|---|
-| First login, policies, UNIX username | BriCS Portal (see the `login` skill) |
+| First login, policies, UNIX username | BriCS Portal (see the `brics-login` skill) |
 | Budget and usage | BriCS Portal or the Awards Portal |
 | Membership, project created from an award | The Awards Portal |
 | Membership, project created on the BriCS Portal | BriCS Portal |
@@ -208,7 +208,7 @@ offer visiting, honorary or associate status that keeps them eligible.
   it may be deleted for good. Jobs can't be submitted for an expired
   project, so copying is limited to login nodes, which is slow for large
   data. The exception is pulling the data from another, still active
-  project with a job run in that project (see the `data-transfer` skill).
+  project with a job run in that project (see the `brics-data-transfer` skill).
 - The allocator decides how work continues:
   - **Additional node hours** on the existing project (e.g. monthly):
     shown in the portal; data and members stay.
@@ -241,7 +241,7 @@ Project Lead.
 | Removed member still charging | Their running jobs continue. Raise a ticket to have them killed. |
 | Invitation not arriving or not working | Expired (30 days), wrong address form, or domain not approved. Resend to the institutional address. |
 | Can't manage members on the BriCS Portal | Project comes from an award; use the Awards Portal. |
-| Award still "Pending" | Up to 5 working days after any embargo; the Project Lead follows up with the allocator (see the `login` skill). |
+| Award still "Pending" | Up to 5 working days after any embargo; the Project Lead follows up with the allocator (see the `brics-login` skill). |
 
 ## Further Reading
 

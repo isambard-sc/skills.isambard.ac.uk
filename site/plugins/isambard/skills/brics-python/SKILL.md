@@ -1,5 +1,5 @@
 ---
-name: python
+name: brics-python
 description: >
   Guide for installing and managing Python environments on Isambard AI (BriCS) supercomputers.
   Use this skill whenever a user asks about Python on Isambard, setting up Conda/Miniforge,

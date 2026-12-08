@@ -1,5 +1,5 @@
 ---
-name: nccl
+name: brics-nccl
 description: >
   Guide for using NCCL (NVIDIA Collective Communications Library) on Isambard AI (BriCS)
   supercomputers. Use this skill whenever a user asks about NCCL on Isambard, multi-node

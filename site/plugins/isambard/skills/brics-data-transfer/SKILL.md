@@ -1,5 +1,5 @@
 ---
-name: data-transfer
+name: brics-data-transfer
 description: >
   Guide for transferring data to, from, and between BriCS Isambard facilities
   (Isambard-AI Phase 1, Isambard-AI Phase 2, Isambard 3). Covers the standard

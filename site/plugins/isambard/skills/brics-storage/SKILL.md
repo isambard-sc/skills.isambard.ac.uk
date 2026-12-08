@@ -1,5 +1,5 @@
 ---
-name: storage
+name: brics-storage
 description: >
   Guide for storage on BriCS Isambard facilities (Isambard-AI and Isambard 3,
   including MACS). Covers the storage areas ($HOME, $SCRATCHDIR/$SCRATCH,
@@ -49,7 +49,7 @@ Source docs:
 - **All project data is deleted after the project ends**, including
   `$HOME` and `$SCRATCHDIR`, after a 30-day grace period. Jobs can't be
   submitted once a project has expired, so copy data off before the end
-  date (see the `data-transfer` skill).
+  date (see the `brics-data-transfer` skill).
 - **On Isambard 3, files in `$SCRATCHDIR` not accessed for 60 days are
   deleted.** Move data to keep into `$PROJECTDIR` or off the system.
 - **Never fill `$HOME`.** A full `$HOME` or exceeded quota can block SSH
@@ -60,7 +60,7 @@ Source docs:
 - **Use environment variables, not hard-coded paths**, e.g. `$SCRATCHDIR`
   rather than `/scratch/<PROJECT>/<USER>.<PROJECT>`.
 - **Quota increases go to the allocator, not BriCS.** BriCS can't grant
-  larger quotas (see the `projects-and-accounting` skill).
+  larger quotas (see the `brics-projects-and-accounting` skill).
 
 ## Storage areas
 
@@ -137,7 +137,7 @@ du -xsh $HOME
   `chmod --recursive o+rX <directory>`). Everyone on the system can then
   read them. The Project Lead is legally responsible for any privacy or
   licensing breach.
-- **Copying between projects:** see the `data-transfer` skill.
+- **Copying between projects:** see the `brics-data-transfer` skill.
 
 ## Many small files: SquashFS
 

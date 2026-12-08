@@ -1,5 +1,5 @@
 ---
-name: getting-support
+name: brics-getting-support
 description: >
   Guidance on how to get help with Isambard-AI and Isambard 3, including
   when and how to raise a support ticket on the BriCS helpdesk, checking

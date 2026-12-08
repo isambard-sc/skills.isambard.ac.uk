@@ -1,5 +1,5 @@
 ---
-name: interactive-sessions
+name: brics-interactive-sessions
 description: >
   Guide for interactive sessions on compute nodes of BriCS Isambard
   facilities (Isambard-AI Phase 1 and Phase 2, Isambard 3) with Jupyter and
@@ -47,10 +47,10 @@ Source docs:
 
 - **Run notebooks and IDE servers on compute nodes, never login nodes.**
   VS Code over SSH to a login node is allowed for light editing only (see
-  the `login` skill).
+  the `brics-login` skill).
 - **Stop the session when finished.** A running session holds the
   resources and is charged to the project for its whole length, whether or
-  not it is being used (see the `projects-and-accounting` skill). Stop
+  not it is being used (see the `brics-projects-and-accounting` skill). Stop
   JupyterHub from the Hub Control Panel; `scancel` other jobs.
 - **Sessions end at the time limit without warning.** Tell the user to
   save work often and to request a time that covers the planned work.
@@ -60,7 +60,7 @@ Source docs:
 - **The user signs in and runs the tunnel, not the agent.** The JupyterHub
   sign-in, the GitHub device code for VS Code, and the `ssh -L` tunnel are
   done by the user. Don't hold a persistent connection to Isambard (see the
-  `login` skill).
+  `brics-login` skill).
 - **Never copy workarounds from the Known Issues page into answers.** Send
   the user to https://docs.isambard.ac.uk/service-status/known_issues/ when
   something in a session misbehaves.
@@ -72,7 +72,7 @@ Source docs:
 | JupyterHub (web form) | Isambard-AI Phase 2 | Notebooks without the command line. JupyterHub submits the Slurm job. |
 | JupyterLab job + SSH tunnel | Isambard-AI Phase 1, Phase 2, Isambard 3 Grace | Notebooks on systems without JupyterHub, or full control of the job script |
 | VS Code tunnel job | Isambard-AI (documented) | Editing and debugging in VS Code on a compute node |
-| Shell on a compute node | All | Command-line work: `srun --pty` or the Phase 2 `interactive` reservation (see the `slurm` skill) |
+| Shell on a compute node | All | Command-line work: `srun --pty` or the Phase 2 `interactive` reservation (see the `brics-slurm` skill) |
 
 All of them go through Slurm, so all may wait in the queue; the browser or
 terminal waits until a node is allocated.
@@ -80,7 +80,7 @@ terminal waits until a node is allocated.
 ## JupyterHub (Isambard-AI Phase 2)
 
 Prerequisites: membership of a project with Isambard-AI Phase 2 access, and
-a UNIX short name set (see the `login` skill).
+a UNIX short name set (see the `brics-login` skill).
 
 1. Go to https://apps.isambard.ac.uk/aip2-jupyter and sign in with the
    usual identity provider.
@@ -124,12 +124,12 @@ less jupyterhub_slurmspawner_<JOB_ID>.log
 | `CANCELLED` | Cancelled (by the user, or e.g. for misuse of a reservation) |
 
 If it's still unclear, the user raises a ticket with the job ID, the `sacct`
-output and the log (see the `getting-support` skill).
+output and the log (see the `brics-getting-support` skill).
 
 ## JupyterLab as a job with an SSH tunnel
 
 Use on Isambard-AI Phase 1, Isambard 3 Grace, or Phase 2 when not using
-JupyterHub. Requires Conda in the user's home (see the `python` skill).
+JupyterHub. Requires Conda in the user's home (see the `brics-python` skill).
 
 ### 1. Create the Jupyter environment (login node, once)
 
@@ -197,7 +197,7 @@ This gives `<IP_ADDRESS>`, `<PORT>` and `<TOKEN>`.
 
 ### 4. Open the tunnel and browser (user's own machine)
 
-Using the Clifton-generated host alias (see the `login` skill):
+Using the Clifton-generated host alias (see the `brics-login` skill):
 
 ```bash
 ssh -T -L localhost:8888:<IP_ADDRESS>:<PORT> <PROJECT>.aip2.isambard
@@ -305,7 +305,7 @@ gives a `https://vscode.dev/tunnel/<NAME>/...` link.
 | Session ended mid-work | Reached its time limit. Start a new session with a longer duration. |
 | `$LOCALDIR` or `$TMPDIR` fails in a JupyterHub session | Check https://docs.isambard.ac.uk/service-status/known_issues/. |
 | Browser can't reach `localhost:8888` | Tunnel not running, wrong `<IP_ADDRESS>:<PORT>`, or the job ended. Check the job with `squeue --me` and the address in `slurm-<JOB_ID>.out`. |
-| SSH tunnel fails to connect | Certificate expired: run `clifton auth` (see the `login` skill). |
+| SSH tunnel fails to connect | Certificate expired: run `clifton auth` (see the `brics-login` skill). |
 | Environment not listed as a kernel | `ipykernel` missing from it, or `python -m ipykernel install --user` not run in it. Check `jupyter kernelspec list`. |
 | BriCS kernels missing in a JupyterLab job | `JUPYTER_PATH` line missing from the job script. |
 | Jobs in the `interactive` reservation missing from `squeue --me` | The partition is hidden: `squeue --me --partition=interactive`. |

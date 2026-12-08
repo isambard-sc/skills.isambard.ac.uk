@@ -1,5 +1,5 @@
 ---
-name: slurm
+name: brics-slurm
 description: >
   Guide for submitting, monitoring, and managing HPC jobs using the Slurm workload manager
   on Isambard-AI (GH200 GPU nodes) and Isambard 3 (Grace CPU and MACS nodes).

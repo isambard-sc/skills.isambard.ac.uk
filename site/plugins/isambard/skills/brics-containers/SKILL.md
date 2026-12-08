@@ -1,5 +1,5 @@
 ---
-name: containers
+name: brics-containers
 description: >
   Guide for using containers on Isambard AI (BriCS) supercomputers with Podman-HPC and
   Apptainer (formerly Singularity). Use this skill whenever a user asks about running

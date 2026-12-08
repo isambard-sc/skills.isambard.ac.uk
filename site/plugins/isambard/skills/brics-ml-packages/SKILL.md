@@ -1,5 +1,5 @@
 ---
-name: ml-packages
+name: brics-ml-packages
 description: >
   Guide for installing and running GPU-accelerated machine learning packages
   on Isambard-AI (Arm64/aarch64 with NVIDIA GH200 Hopper GPUs). Covers which
@@ -42,9 +42,9 @@ Source docs:
 
 - **Install on a compute node.** Isambard-AI Phase 2 login nodes have no
   GPUs, and some Python packages install or detect incorrectly without one.
-  Run installs and GPU checks through `srun` (see the `slurm` skill).
+  Run installs and GPU checks through `srun` (see the `brics-slurm` skill).
 - **Arm64 only.** Isambard-AI is `aarch64`. Use packages and container
-  images built for `linux/arm64` (see the `containers` skill). BriCS does
+  images built for `linux/arm64` (see the `brics-containers` skill). BriCS does
   not provide pip wheels.
 - **Prefer recent releases.** The Arm CPUs and Hopper GPUs typically need
   modern versions throughout the ML stack, which usually also install more
@@ -72,11 +72,11 @@ Source docs:
 Containers are NVIDIA-optimised NGC images
 (https://catalog.ngc.nvidia.com). Hugging Face runs on top of one of the
 other frameworks: install that framework first. For Conda and container
-basics see the `python` and `containers` skills.
+basics see the `brics-python` and `brics-containers` skills.
 
 The image tags and versions below are the docs' examples at the time of
 writing. Check the live page or NGC for newer ones, and for container tags
-used in multi-node jobs check the `containers` skill.
+used in multi-node jobs check the `brics-containers` skill.
 
 ## PyTorch
 
@@ -271,7 +271,7 @@ Check with `ls` that a model is there before relying on it; the docs
 don't list the full contents.
 
 Tutorials (both run in JupyterHub on Isambard-AI Phase 2 with a
-BriCS-managed kernel; see the `interactive-sessions` skill):
+BriCS-managed kernel; see the `brics-interactive-sessions` skill):
 
 - Interactive chatbot (Hugging Face transformers, moving a model from CPU
   to GPU, monitoring with `nvidia-smi` and NVDashboard), kernel
@@ -299,7 +299,7 @@ without moving it to `cuda` leaves the GPU idle.
 |---|---|
 | `torch.cuda.is_available()` is `False` | Running on a login node (no GPU on Phase 2): use `srun --gpus=1`. Or a CPU-only build was installed: reinstall with the CUDA index URL or conda-forge on a compute node. |
 | Install fails or picks a CPU build on a login node | Install on a compute node. |
-| No `aarch64` wheel for a package | Use Conda or an NGC container from the matrix above, or build from source (see the `python` skill). |
+| No `aarch64` wheel for a package | Use Conda or an NGC container from the matrix above, or build from source (see the `brics-python` skill). |
 | Container fails with "exec format error" | Image isn't Arm64: pick an `arm64` tag. |
 | TensorFlow can't see the GPU | Not running in the NGC TensorFlow container with `--nv`. |
 | Flash-Attention build very slow or killed on a login node | Build on a compute node, or set `MAX_JOBS=2`. |

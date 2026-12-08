@@ -1,5 +1,5 @@
 ---
-name: cuda
+name: brics-cuda
 description: >
   Guide for using GPUs and CUDA on Isambard AI (BriCS) supercomputers (Isambard-AI Phase 1
   and Phase 2, which have NVIDIA GH200 Grace Hopper GPUs). Use this skill whenever a user

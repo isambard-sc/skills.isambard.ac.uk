@@ -1,5 +1,5 @@
 ---
-name: login
+name: brics-login
 description: >
   Guide for getting access to and logging in to BriCS facilities
   (Isambard-AI, Isambard 3 including MACS, and BlueCrystal 5) over SSH with
@@ -255,7 +255,7 @@ against https://docs.isambard.ac.uk/user-documentation/guides/login/#host-finger
 Login nodes are for preparing and managing jobs: editing files, file
 transfer and compression, software and container builds, submitting and
 checking jobs. Everything heavy goes to the compute nodes through Slurm (see
-the `slurm` skill).
+the `brics-slurm` skill).
 
 - Login nodes are assigned at random on each connection. The user cannot
   choose one, and may not reach the same one again.
@@ -329,7 +329,7 @@ that MobaXterm fails silently without a valid certificate, so run
 
 For the resource limit rows: move the work to a compute node, with the
 Isambard-AI Phase 2 `interactive` reservation or a batch job (see the
-`slurm` skill).
+`brics-slurm` skill).
 
 ## Further Reading
 

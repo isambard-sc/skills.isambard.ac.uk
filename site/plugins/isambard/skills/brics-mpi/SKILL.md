@@ -1,5 +1,5 @@
 ---
-name: mpi
+name: brics-mpi
 description: >
   Guide for using MPI on Isambard AI (BriCS) supercomputers (Isambard-AI and Isambard 3).
   Use this skill whenever a user asks about MPI on Isambard, running multi-node MPI jobs,

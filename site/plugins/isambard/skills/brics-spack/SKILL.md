@@ -1,5 +1,5 @@
 ---
-name: spack
+name: brics-spack
 description: >
   Guide for installing, configuring, and using Spack to build software on Isambard AI (BriCS)
   supercomputers (Isambard-AI Phase 1, Phase 2, Isambard 3 Grace, Isambard 3 MACS).

@@ -1,5 +1,5 @@
 ---
-name: distributed-training
+name: brics-distributed-training
 description: >
   Guide for distributed machine learning on Isambard-AI: multi-GPU and
   multi-node PyTorch training, LLM pre-training and fine-tuning, and serving
@@ -46,14 +46,14 @@ Source docs:
 
 - **Use the NCCL backend and `module load brics/nccl` for GPU
   communication across nodes.** `gloo` copies data through CPU memory and is
-  much slower. See the `nccl` skill for the plugin and environment details.
+  much slower. See the `brics-nccl` skill for the plugin and environment details.
 - **Launch processes with `srun`**, never `mpirun` or `mpiexec` (see the
-  `mpi` skill).
+  `brics-mpi` skill).
 - **Install GPU packages on a compute node** (`srun --gpus=1 ...`) so CUDA
   builds are installed, and with no Conda environment active when creating
   uv environments.
 - **Jobs have a time limit.** For long training runs, checkpoint and chain
-  jobs with dependencies (see the `slurm` skill). Megatron Bridge resumes
+  jobs with dependencies (see the `brics-slurm` skill). Megatron Bridge resumes
   from the latest checkpoint when the same script is resubmitted.
 - **Cancel serving jobs when finished.** A vLLM server holds its nodes, and
   is charged, until it is cancelled or times out.
@@ -64,7 +64,7 @@ Source docs:
   what can reach it.
 - **Checkpoints and datasets are large** (e.g. 105 GiB per Llama 3.1 8B
   checkpoint). Keep them in `$PROJECTDIR`, limit how many are saved, and
-  clean up (see the `storage` skill).
+  clean up (see the `brics-storage` skill).
 
 ## How the pieces fit
 
@@ -134,7 +134,7 @@ Checklist for using the high speed network:
 
 The same applies in containers if the multi-node container setup is
 followed (`brics/apptainer-multi-node`, `/host/adapt.sh`; see the
-`containers` skill).
+`brics-containers` skill).
 
 ## LLM pre-training (Megatron Bridge, NeMo container)
 
@@ -283,7 +283,7 @@ throughput. For other models, take settings from the vLLM recipes
 
 | Symptom | Cause and fix |
 |---|---|
-| Multi-node training slow | Using `gloo`, or `brics/nccl` not loaded. Switch to `nccl` and check with `NCCL_DEBUG=INFO` (see the `nccl` skill). |
+| Multi-node training slow | Using `gloo`, or `brics/nccl` not loaded. Switch to `nccl` and check with `NCCL_DEBUG=INFO` (see the `brics-nccl` skill). |
 | Process group hangs at start | Wrong `MASTER_ADDR`/`MASTER_PORT`, or rank variables don't match the `--mpi` type (see the table). |
 | All ranks use the same GPU | CUDA device not set from `LOCAL_RANK`. |
 | `torch.cuda.is_available()` is `False` after install | Installed on a login node, or a CPU build. Reinstall with `srun --gpus=1`. |
@@ -291,8 +291,8 @@ throughput. For other models, take settings from the vLLM recipes
 | Training stopped at the time limit | Resubmit to resume from the last checkpoint; chain jobs with dependencies. |
 | Access denied downloading Llama | Licence not yet approved, or the user hasn't run `uvx hf auth login`. |
 | vLLM stuck waiting for engine processes | Cancel and resubmit the multi-node job. |
-| NCCL or Apptainer errors in multi-node containers | Check the `containers` skill and https://docs.isambard.ac.uk/service-status/known_issues/. |
-| Quota exceeded during training | Checkpoints and datasets: clean up and save fewer checkpoints (see the `storage` skill). |
+| NCCL or Apptainer errors in multi-node containers | Check the `brics-containers` skill and https://docs.isambard.ac.uk/service-status/known_issues/. |
+| Quota exceeded during training | Checkpoints and datasets: clean up and save fewer checkpoints (see the `brics-storage` skill). |
 
 ## Further Reading
 
