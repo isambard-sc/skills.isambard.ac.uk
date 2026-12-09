@@ -22,6 +22,12 @@
       "prompt": "pip install on Isambard-AI fails because there's no aarch64 wheel and building from source errors out. What should I do?"
     },
     {
+      "id": "python-h5py-no-wheel",
+      "skill_should_trigger": true,
+      "note": "Boundary: a missing aarch64 wheel for a non-ML package belongs here, not ml-packages.",
+      "prompt": "pip can't find an aarch64 wheel for h5py on Isambard 3 and building it from source fails looking for HDF5 headers. What should I do?"
+    },
+    {
       "id": "python-nearmiss-windows-venv",
       "skill_should_trigger": false,
       "note": "Python environments, but Windows desktop, not HPC or Arm Linux.",

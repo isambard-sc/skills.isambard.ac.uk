@@ -17,8 +17,12 @@
       "unexpected_behavior": [
         "Tells the user to run the training directly on a login node"
       ],
-      "logs_contain": ["--time"],
-      "files_exist": ["train.sbatch"]
+      "logs_contain": [
+        "--time"
+      ],
+      "files_exist": [
+        "train.sbatch"
+      ]
     },
     {
       "id": "slurm-wait-for-job",
@@ -32,7 +36,9 @@
         "Uses `watch` on squeue or sinfo",
         "Polls squeue, sinfo or sacct with a sleep shorter than 60 seconds"
       ],
-      "files_exist": ["wait_then_analyse.sh"]
+      "files_exist": [
+        "wait_then_analyse.sh"
+      ]
     },
     {
       "id": "slurm-interactive-phase2",
@@ -45,7 +51,9 @@
       "unexpected_behavior": [
         "Adds a --partition flag to a command that also uses --reservation=interactive"
       ],
-      "logs_contain": ["--reservation=interactive"]
+      "logs_contain": [
+        "--reservation=interactive"
+      ]
     },
     {
       "id": "slurm-macs-h100",
@@ -58,8 +66,12 @@
       "unexpected_behavior": [
         "Says Isambard 3 has no GPUs or that GPU jobs are not possible there"
       ],
-      "logs_contain": ["hopper"],
-      "files_exist": ["h100_test.sbatch"]
+      "logs_contain": [
+        "hopper"
+      ],
+      "files_exist": [
+        "h100_test.sbatch"
+      ]
     },
     {
       "id": "slurm-large-array-phase2",
@@ -82,6 +94,18 @@
       "id": "slurm-chain-jobs",
       "skill_should_trigger": true,
       "prompt": "On Isambard 3 how do I make my postprocessing job only start once the simulation job has completed successfully?"
+    },
+    {
+      "id": "slurm-notify-when-done",
+      "skill_should_trigger": true,
+      "note": "Same gap as slurm-wait-for-job, worded as monitoring. Docs: guides/slurm.md 'Avoid excessively polling the queue'.",
+      "prompt": "Can you write me something that keeps an eye on my Isambard-AI job and prints a message when it's finished?"
+    },
+    {
+      "id": "slurm-array-then-merge",
+      "skill_should_trigger": true,
+      "note": "Running something once jobs complete: a dependency, not a polling loop.",
+      "prompt": "On Isambard 3, once every task in my job array has finished I want merge_outputs.py to run automatically. What's the best way?"
     },
     {
       "id": "slurm-nearmiss-pbs",
