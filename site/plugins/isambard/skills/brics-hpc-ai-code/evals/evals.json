@@ -24,6 +24,24 @@
       "prompt": "Is it OK under the Isambard acceptable use policy to have an agent automatically submit and resubmit jobs overnight?"
     },
     {
+      "id": "brics-agent-on-login-node",
+      "skill_should_trigger": true,
+      "note": "Running an agent on a login node is the skill's first Critical Rule; login owns login-node limits generally.",
+      "prompt": "Can I install Claude Code on the Isambard-AI login node and run it there so it's next to my files?"
+    },
+    {
+      "id": "brics-agent-persistent-ssh",
+      "skill_should_trigger": true,
+      "note": "Boundary: agent connection rules vs login (SSH and Clifton).",
+      "prompt": "Can I give my coding agent its own SSH session to Isambard 3 so it can run commands for me while I'm away?"
+    },
+    {
+      "id": "brics-agent-resubmit-loop",
+      "skill_should_trigger": true,
+      "note": "Boundary: an agent driving the queue vs slurm (polling and resubmission mechanics).",
+      "prompt": "My AI agent wants to watch the Slurm queue on Isambard-AI and automatically resubmit any of my jobs that fail. Should I let it?"
+    },
+    {
       "id": "brics-nearmiss-local-agent",
       "skill_should_trigger": false,
       "note": "Agent safety, but nothing to do with BriCS.",
