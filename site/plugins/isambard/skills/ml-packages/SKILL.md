@@ -81,8 +81,8 @@ used in multi-node jobs check the `containers` skill.
 
 ## PyTorch
 
-pip (PyTorch 2.6 or later has CUDA `aarch64` wheels; use Python newer than
-3.9):
+pip (PyTorch 2.6 or later has CUDA `aarch64` wheels; use Python 3.10 or
+later):
 
 ```bash
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
