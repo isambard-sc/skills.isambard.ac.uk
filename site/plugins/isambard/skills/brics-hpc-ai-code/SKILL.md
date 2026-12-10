@@ -19,7 +19,7 @@ compatibility: >
   commands on Isambard over SSH or JupyterHub.
 metadata:
   author: Bristol Centre for Supercomputing (BriCS)
-  version: "2.0"
+  version: "2.1"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/using_ai_agents/
   supplementary_urls:
     - https://docs.isambard.ac.uk/policies/acceptable_use/
@@ -46,6 +46,12 @@ Source docs:
 - **Never hold a persistent connection to Isambard or execute commands without
   the user's review.** Recommend commands; the user copies them into their own
   terminal, checks them against the documentation, and runs them.
+- **State the cumulative resource request of any job submissions you
+  suggest.** A loop of `sbatch` calls, or an unbounded retry or resubmission
+  script, can use up a project's node-hour budget quickly, and reviewing each
+  command does not guarantee the total cost is noticed. Work out the total
+  (number of jobs × nodes × walltime) and tell the user to check it against
+  the project's remaining balance (see the `projects-and-accounting` skill).
 - **Never ask for, accept, or store the user's Isambard password or SSH private
   key.**
 - **Never bypass access controls, authentication, or policy restrictions** —
