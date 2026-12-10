@@ -20,13 +20,14 @@ compatibility: >
   commands, and the scheduler environment.
 metadata:
   author: isambard-sc
-  version: "1.2"
+  version: "1.3"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/slurm/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-advanced/
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-troubleshooting/
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-examples/
     - https://docs.isambard.ac.uk/user-documentation/information/job-scheduling/
+    - https://docs.isambard.ac.uk/user-documentation/faqs/
 ---
 
 # Slurm on Isambard
@@ -36,8 +37,9 @@ to schedule jobs on compute nodes. Jobs are submitted to a queue and run when th
 resources become available.
 
 > **Never poll the queue rapidly.** Running `squeue` or `sinfo` in a tight loop (`watch`
-> with a short interval, or `--iterate`) floods the scheduler and slows job scheduling for
-> every user. Minimum polling interval from scripts: **60 seconds**. Disruptive polling
+> with a short interval, or `--iterate`) floods the scheduler: each call makes `slurmctld`,
+> the Slurm controller, compute live cluster state instead of scheduling jobs, which slows
+> job scheduling for every user. Minimum polling interval from scripts: **60 seconds**. Disruptive polling
 > is a breach of the acceptable use policy and may result in account suspension.
 
 ## Critical Rules

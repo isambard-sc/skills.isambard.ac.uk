@@ -72,6 +72,11 @@ has not started.
 | `JobHoldMaxRequeue` | Job failed to start repeatedly after node faults. Cancel with `scancel` and resubmit. |
 | `BeginTime` | Job has a `--begin` time set; it will not start before that time. |
 
+For a predicted start time, run `squeue --jobs <jobid> --start` once. Treat the
+result as a rough hint, not a promise: the backfill scheduler only estimates a
+subset of queued jobs each cycle, so `N/A` is a common, expected result and not a
+sign of a problem. Do not cancel and resubmit — the job goes to the back of the queue.
+
 ---
 
 ## Job Failure
