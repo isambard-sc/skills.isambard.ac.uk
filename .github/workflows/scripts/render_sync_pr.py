@@ -27,8 +27,10 @@ import subprocess
 import sys
 
 DOCS_SITE = "https://docs.isambard.ac.uk"
+DOCS_REPO = "https://github.com/isambard-sc/docs.isambard.ac.uk"
 # GitHub caps a PR body at 65,536 characters.
 BUDGET = 60_000
+GITHUB_LIMIT = 65_000  # a little under the 65,536 GitHub allows
 MAX_BLOCK_LINES = 60  # lines of one diff block shown before cutting it short
 
 
@@ -170,6 +172,26 @@ def docs_by_page(b, hunks):
             b.diff_block(h["lines"])
 
 
+def cell(text):
+    """Text safe inside a Markdown table cell."""
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def docs_cell(hunks):
+    """Docs pages for a table cell: one link per page, its changed sections in
+    brackets."""
+    pages = {}
+    for h in hunks:
+        sec = clean(h["section"][0], 80) if h.get("section") else None
+        names = pages.setdefault((h["path"], tuple(h["urls"])), (h, []))[1]
+        if sec and sec not in names:
+            names.append(sec)
+    out = []
+    for h, names in pages.values():
+        out.append(page_link(h) + (f" ({'; '.join(names)})" if names else ""))
+    return cell("<br>".join(out)) or "no docs change given"
+
+
 def overlaps(hunk, start, end):
     return hunk["start"] <= end + 1 and start <= hunk["end"] + 1
 
@@ -221,11 +243,11 @@ def main():
 
     used_docs, used_skill = set(), set()
     b = Body(args)
-    b.line("**To review:** the docs are the source of truth. For each change below, check "
-           "that the skill lines say what the docs lines say: nothing missing, and nothing the "
-           "docs don't say. Each skill link opens those lines in **Files changed**. Docs "
-           f"`{args.docs_from[:12]}`..`{args.docs_to[:12]}`; merging records "
-           f"`{args.docs_to[:12]}` as synced.")
+    b.line("**To review:** the docs are the source of truth. For each change, check that the "
+           "skill lines say what the docs say: nothing missing, nothing extra. Skill links open "
+           f"**Files changed**; the docs diffs are collapsed below. Docs [`{args.docs_from[:12]}`.."
+           f"`{args.docs_to[:12]}`]({DOCS_REPO}/compare/{args.docs_from}...{args.docs_to}); "
+           f"merging records `{args.docs_to[:12]}` as synced.")
     b.line()
 
     # Sections first, so references dropped while building them can be
@@ -265,33 +287,34 @@ def main():
                       "under Not covered.")
     alerts += [clean(w, 300) for w in answer.get("warnings") or [] if str(w).strip()]
 
-    n = 0
+    rows, notes, diffs = [], [], []
     for change in answer.get("changes") or []:
         ids = docs_ids(change.get("docs"))
         srefs = refs(change.get("skill"))
         if not ids and not srefs:
             continue
-        n += 1
-        b.line(f"### {n}. {clean(change.get('title'), 120) or 'Change'}")
-        b.line()
+        n = len(rows) + 1
+        title = cell(clean(change.get("title"), 120) or "Change")
         used_docs.update(ids)
-        docs_by_page(b, [docs[i] for i in ids])
-        if not ids:
-            b.line("**Docs** · no docs change given")
         for path, start, end in srefs:
-            b.line(f"**Skill** · {b.skill_link(path, start, end)}")
-            lines = []
-            for k, h in enumerate(skill):
-                if h["path"] == path and overlaps(h, start, end):
-                    used_skill.add(k)
-                    lines += [(num, l) for num, l in h["lines"]
-                              if num is None or start <= num <= end]
-            b.diff_block(lines)
-        if not srefs:
-            b.line("**Skill** · no change")
+            used_skill.update(k for k, h in enumerate(skill)
+                              if h["path"] == path and overlaps(h, start, end))
+        rows.append(f"| {n} | {title} | {docs_cell([docs[i] for i in ids])} | "
+                    f"{', '.join(b.skill_link(*r) for r in srefs) or 'no change'} |")
         note = clean(change.get("note"), 400)
         if note:
-            b.line(note)
+            notes.append(f"- **{n}.** {note}")
+        if ids:
+            diffs.append((f"{n}. {title}", [docs[i] for i in ids]))
+    if rows:
+        b.line("| # | Change | Docs | Skill lines |")
+        b.line("|--:|---|---|---|")
+        for r in rows:
+            b.line(r)
+        b.line()
+    for note in notes:
+        b.line(note)
+    if notes:
         b.line()
 
     unpaired = []
@@ -315,14 +338,14 @@ def main():
         b.line()
         b.line("The agent's answer didn't account for these. Check them against the docs as well.")
         b.line()
-        docs_by_page(b, [docs[i] for i in left_docs])
+        if left_docs:
+            b.line(f"- **Docs:** {docs_cell([docs[i] for i in left_docs])} (diffs below)")
+            diffs.append(("Not covered", [docs[i] for i in left_docs]))
         for h in left_skill:
-            b.line(f"**Skill** · {b.skill_link(h['path'], h['start'], h['end'])}")
-            b.diff_block(h["lines"])
+            b.line(f"- **Skill:** {b.skill_link(h['path'], h['start'], h['end'])}")
         for path in unparsed:
-            b.line(f"**Skill** · {show_path(path)}: changed, but no text diff to show here. "
+            b.line(f"- **Skill:** {show_path(path)}: changed, but no text diff to show here. "
                    "Check it in **Files changed**.")
-            b.line()
         b.line()
 
     if args.report:
@@ -331,6 +354,23 @@ def main():
         if m:
             b.line(m.group(0).rstrip())
             b.line()
+
+    if diffs:
+        d = Body(args)
+        d.budget = b.budget - 4_000  # what's left after the validation section
+        d.line("<details><summary>Docs diffs</summary>")
+        d.line()
+        for heading, hunks in diffs:
+            d.line(f"#### {heading}")
+            d.line()
+            docs_by_page(d, hunks)
+            d.line()
+        d.line("</details>")
+        d.line()
+        if d.cut:
+            b.cut += d.cut
+        b.out += d.out
+        b.budget = d.budget
 
     checks = open(args.checks, encoding="utf-8").read().rstrip()
     b.line(f"<details{' open' if args.checks_failed else ''}><summary>Validation: "
@@ -347,7 +387,15 @@ def main():
     if args.agent_link:
         b.line(f"🤖 Generated with {args.agent_link}")
     flush_alerts()
-    sys.stdout.write("\n".join(head.out) + "\n")
+    text = "\n".join(head.out) + "\n"
+    # The budget only steers diff blocks, so check the whole body against
+    # GitHub's hard limit and, if needed, drop the collapsed docs diffs (the
+    # compare link in the intro still shows them).
+    if len(text) > GITHUB_LIMIT:
+        text = re.sub(r"<details><summary>Docs diffs</summary>.*?</details>\n",
+                      "*Docs diffs left out to fit GitHub's size limit: use the docs compare "
+                      "link above.*\n", text, flags=re.S)
+    sys.stdout.write(text)
 
 
 if __name__ == "__main__":
