@@ -21,12 +21,12 @@ license: >
 compatibility: >
   JupyterHub: Isambard-AI Phase 2 only. Jupyter over an SSH tunnel:
   Isambard-AI Phase 1, Phase 2 and Isambard 3 Grace. VS Code tunnels: documented
-  for Isambard-AI. Requires Clifton SSH access for everything except
+  for Isambard-AI, Isambard 3 (Grace, MACS) and BlueCrystal 5. Requires Clifton SSH access for everything except
   JupyterHub, and a GitHub account for VS Code tunnels. Browser sign-in and
   GitHub device authentication must be done by the user.
 metadata:
   author: isambard-sc
-  version: "1.0"
+  version: "1.1"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/jupyterhub/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/jupyter/
@@ -254,30 +254,59 @@ jupyter kernelspec remove <KERNEL_NAME>
 
 ## VS Code on a compute node (remote tunnel)
 
-Requires a GitHub account. Documented for Isambard-AI.
+Requires a GitHub account. Documented for Isambard-AI, Isambard 3 (Grace
+and MACS) and BlueCrystal 5.
 
 ### 1. Install the VS Code CLI (login node, once)
 
+Download the CLI build that matches the system's CPU architecture:
+
+| System | CLI build | Install directory |
+|---|---|---|
+| Isambard-AI, Isambard 3 Grace | `cli-linux-arm64` | `~/opt/vscode_cli_arm64` |
+| Isambard 3 MACS, BlueCrystal 5 | `cli-linux-x64` | `~/opt/vscode_cli_x64` |
+
 ```bash
+# Isambard-AI and Isambard 3 Grace
 curl --location --output vscode_cli.tar.gz "https://update.code.visualstudio.com/latest/cli-linux-arm64/stable"
-mkdir -p ~/opt/vscode_cli
-tar -C ~/opt/vscode_cli --extract --verbose --file vscode_cli.tar.gz
-~/opt/vscode_cli/code --version
+mkdir -p ~/opt/vscode_cli_arm64
+tar --directory ~/opt/vscode_cli_arm64 --extract --verbose --file vscode_cli.tar.gz
+~/opt/vscode_cli_arm64/code --version
+
+# BlueCrystal 5 and Isambard 3 MACS
+curl --location --output vscode_cli.tar.gz "https://update.code.visualstudio.com/latest/cli-linux-x64/stable"
+mkdir -p ~/opt/vscode_cli_x64
+tar --directory ~/opt/vscode_cli_x64 --extract --verbose --file vscode_cli.tar.gz
+~/opt/vscode_cli_x64/code --version
 ```
 
+For a specific VS Code version, replace `latest` in the URL with the
+version number (e.g. `1.143.1`), keeping the architecture part.
+
 ### 2. Submit the tunnel job
+
+Isambard-AI (GPU):
 
 ```bash
 #!/bin/bash
 #SBATCH --job-name=code_tunnel
 #SBATCH --nodes=1
-#SBATCH --gpus=1            # this also allocates 72 CPU cores and 115GB memory
+#SBATCH --gpus=1 # this also allocates 72 CPU cores and 115GB memory
 #SBATCH --time=1:00:00
 #SBATCH --output=code_tunnel_%j.out
 
 # Start named VS Code tunnel for remote connection to compute node
-~/opt/vscode_cli/code tunnel --name "i-ai_compute"
+~/opt/vscode_cli_arm64/code tunnel --name "gpu_tunnel"
 ```
+
+Other systems change only the resource lines and the CLI path:
+
+| System | Resource lines | CLI path | Tunnel name |
+|---|---|---|---|
+| Isambard 3 Grace | `--cpus-per-task=4` | `~/opt/vscode_cli_arm64/code` | `cpu_tunnel` |
+| Isambard 3 MACS | `--cpus-per-task=4` | `~/opt/vscode_cli_x64/code` | `cpu_tunnel` |
+| BlueCrystal 5 (CPU) | `--cpus-per-task=4` | `~/opt/vscode_cli_x64/code` | `cpu_tunnel` |
+| BlueCrystal 5 (GPU) | `--partition=gpu` and `--gpus=1` | `~/opt/vscode_cli_x64/code` | `gpu_tunnel` |
 
 `sbatch` it, and when it runs read `code_tunnel_<JOB_ID>.out`. It gives a
 device code: the user enters it at https://github.com/login/device. It also
@@ -290,7 +319,7 @@ gives a `https://vscode.dev/tunnel/<NAME>/...` link.
 - **Desktop:** install the "Remote - Tunnels" extension (and optionally
   "Remote Explorer"). Run **Remote-Tunnels: Connect to Tunnel...** from the
   Command Palette, choose GitHub, sign in, and select the tunnel name
-  (`i-ai_compute` above).
+  (`gpu_tunnel` or `cpu_tunnel` above).
 
 ### 4. Stop
 
