@@ -14,7 +14,7 @@ compatibility: >
   environment tools such as Miniforge, pip, or uv.
 metadata:
   author: isambard-sc
-  version: "1.2"
+  version: "1.3"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/python/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/python-advanced/
@@ -23,7 +23,7 @@ metadata:
 
 # Python on Isambard AI
 
-Isambard supercomputers run **Linux on Arm64 (`aarch64`)** — this shapes almost every aspect of Python environment management, since many packages lack prebuilt `aarch64` wheels and must be compiled from source.
+Isambard-AI and Isambard 3 Grace run **Linux on Arm64 (`aarch64`)** — this shapes almost every aspect of Python environment management there, since a minority of packages lack prebuilt `aarch64` wheels and must be compiled from source. Isambard 3 MACS and BlueCrystal 5 use `x86_64`, where most packages publish pre-built wheels, so building from source is rarely needed. Run `uname --machine` to check.
 
 Python and packages can be managed with `pip`, `conda`, or `uv`. **Conda and `uv` are both reasonable defaults** when starting from scratch; install Conda via **Miniforge**. All workflows should use **virtual environments** to isolate dependencies.
 
@@ -83,9 +83,18 @@ conda env create --file environment.yml
 
 Useful commands: `conda list` (list packages), `conda deactivate` (exit environment).
 
-### Finding `aarch64`-compatible Conda packages
+### Finding Conda packages for the system's architecture
 
-Search [anaconda.org](https://anaconda.org) and filter **Platform → `linux-aarch64`** to confirm a package is available for this architecture before attempting to install.
+Conda packages are built separately for each CPU architecture, and a package built for one will not work on another:
+
+| System | CPU architecture | Anaconda.org platform |
+|--------|------------------|-----------------------|
+| Isambard-AI (Phase 1 and Phase 2) | Arm64 (`aarch64`) | `linux-aarch64` |
+| Isambard 3 Grace | Arm64 (`aarch64`) | `linux-aarch64` |
+| Isambard 3 MACS | `x86_64` | `linux-64` |
+| BlueCrystal 5 | `x86_64` | `linux-64` |
+
+If unsure, run `uname --machine` on the system. Search [anaconda.org](https://anaconda.org) and filter **Platform** to the value for the system before attempting to install.
 
 ---
 
@@ -112,7 +121,8 @@ uv pip install numpy
 
 ## Cray Python (Pre-installed Module)
 
-A system Python is available via the modules system:
+On BlueCrystal 5, `python3` is available as standard, without loading a
+module. On Isambard-AI and Isambard 3, load the system Python module:
 
 ```bash
 module avail               # list all available modules
@@ -137,7 +147,7 @@ deactivate
 
 ## Building Python Packages from Source on `aarch64`
 
-Many packages don't ship `aarch64` wheels. If a package isn't on conda or in a container, it must be built from source. The sections below cover the main friction points.
+This applies to the `aarch64` systems (Isambard-AI and Isambard 3 Grace). Many packages don't ship `aarch64` wheels. If a package isn't on conda or in a container, it must be built from source. The sections below cover the main friction points.
 
 ### Compilers
 
@@ -230,7 +240,7 @@ For PyTorch, JAX, TensorFlow, vLLM and other GPU machine learning packages on
 | Package not on conda, no `aarch64` wheel | Build from source; set `CC`/`CXX`; try `--no-build-isolation` |
 | MPI (mpi4py) | Build against Cray MPICH, not a plain conda install: see the `mpi` skill |
 | GPU machine learning frameworks | See the `ml-packages` skill |
-| Checking package compatibility | Search anaconda.org filtered to `linux-aarch64`; inspect GitHub Actions workflows |
+| Checking package compatibility | Search anaconda.org filtered to the system's platform (`linux-aarch64` or `linux-64`); inspect GitHub Actions workflows |
 
 ---
 
@@ -238,7 +248,7 @@ For PyTorch, JAX, TensorFlow, vLLM and other GPU machine learning packages on
 
 | Symptom | Fix |
 |---------|-----|
-| `ERROR: Could not find a version that satisfies the requirement <package>` / `No matching distribution found` | No `aarch64` wheel (or none for this Python version). Check Conda (`linux-aarch64` on anaconda.org); otherwise build from source |
+| `ERROR: Could not find a version that satisfies the requirement <package>` / `No matching distribution found` | No wheel for the system's architecture (or none for this Python version). Check Conda (the system's platform on anaconda.org); otherwise build from source |
 | Build fails with a compiler error | Default system compiler is too old — set `CC`/`CXX` (e.g. `/usr/bin/gcc-12`, `/usr/bin/g++-12`) and retry |
 | Build can't detect a pre-installed dependency (e.g. `torch`) or ARM compiler flags | Retry with `--no-build-isolation` |
 | `mpi4py` installs but fails at runtime, or brings its own MPI | It was installed with its own MPI runtime: see the `mpi` skill |
@@ -256,7 +266,7 @@ environments).
 - [Isambard documentation](https://docs.isambard.ac.uk)
 - [Python: building from source on aarch64](https://docs.isambard.ac.uk/user-documentation/guides/python-advanced/)
 - [Python: troubleshooting](https://docs.isambard.ac.uk/user-documentation/guides/python-troubleshooting/)
-- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
+- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/)
 - [Miniforge on GitHub](https://github.com/conda-forge/miniforge)
 - [uv docs](https://docs.astral.sh/uv/)
 - [Anaconda.org package search](https://anaconda.org)
