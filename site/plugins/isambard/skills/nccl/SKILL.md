@@ -186,6 +186,6 @@ other modules), `cuda`.
 - [Official NCCL documentation](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html)
 - [NCCL environment variable reference](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html)
 - [aws-ofi-nccl on GitHub](https://github.com/aws/aws-ofi-nccl)
-- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
+- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/)
 - [Isambard Containers guide](https://docs.isambard.ac.uk/user-documentation/guides/containers/)
 - [Isambard Apptainer Multi-node guide](https://docs.isambard.ac.uk/user-documentation/guides/containers/apptainer-multi-node/)
