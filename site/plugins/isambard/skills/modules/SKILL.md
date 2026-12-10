@@ -215,7 +215,7 @@ For the CUDA toolkit itself, see the `cuda` skill.
 Related skills: `mpi` (Cray MPICH), `cuda` (CUDA toolkit and NVIDIA HPC SDK),
 `nccl` (`brics/nccl`), `spack` (building software with these compilers).
 
-- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
+- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/)
 - [Isambard Spack guide](https://docs.isambard.ac.uk/user-documentation/guides/spack/)
 - [Cray Programming Environment docs](https://cpe.ext.hpe.com/docs/latest)
 - [NVIDIA Grace Performance Tuning Guide](https://docs.nvidia.com/grace-perf-tuning-guide/index.html)
