@@ -13,11 +13,11 @@ description: >
   dependency management on Isambard.
 license: CC-BY-SA-4.0. Markdown/image content derived from https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
-  Isambard-AI and Isambard 3. Requires access to an Isambard login node and a
-  Spack installation or clone.
+  Isambard-AI, Isambard 3 and BlueCrystal 5. Requires access to a login node
+  and a Spack installation or clone.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/spack/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/spack/setup/
@@ -56,10 +56,13 @@ the `mpi` skill), and [system specs](https://docs.isambard.ac.uk/specs/)
 | Isambard-AI Phase 1 | aarch64 / NVIDIA Grace | `neoverse_v2` |
 | Isambard-AI Phase 2 | aarch64 / NVIDIA Grace | `neoverse_v2` |
 | Isambard 3 Grace | aarch64 / NVIDIA Grace | `neoverse_v2` |
-| Isambard 3 MACS | x86_64 (mixed) | `zen3` or similar — build on the target node |
+| Isambard 3 MACS | x86_64 (mixed) | Depends on the node — build on the target node |
+| BlueCrystal 5 | x86_64 | Check with `spack arch` |
 
-Slingshot 11 (SS11) is the high-speed interconnect on all systems. The `buildit` config ensures
-correct dependencies are used to exploit it.
+See [System Specifications](https://docs.isambard.ac.uk/specs/) for each system's CPUs.
+
+Isambard-AI and Isambard 3 are HPE Cray systems with the Slingshot 11 (SS11) high-speed
+interconnect. The `buildit` config ensures correct dependencies are used to exploit it.
 
 ---
 
@@ -93,7 +96,7 @@ Verify it works and check the detected architecture:
 ```bash
 spack arch
 # linux-sles15-neoverse_v2   (Isambard-AI / Isambard 3 Grace)
-# linux-sles15-zen3          (Isambard 3 MACS, approx.)
+# Other systems show their own OS and target; see System Specifications
 ```
 
 ---
@@ -147,6 +150,11 @@ spack config add --file buildit/config/3/v1.1/packages.yaml
 spack config add --file buildit/config/macs3/v1.1/packages.yaml
 ```
 
+**BlueCrystal 5**
+```bash
+spack config add --file buildit/config/bc5/v1.1/packages.yaml
+```
+
 Then apply the same common settings for all systems:
 
 ```bash
@@ -170,6 +178,7 @@ Expected external compilers (`[e]`) per system:
 | Isambard-AI Phase 2 | `cce@19.0.0`, `cce@18.0.0`, `gcc@14.3.0`, `gcc@13.3.1`, `gcc@12.3.0`, `nvhpc@24.11` |
 | Isambard 3 Grace | `acfl@24.10.1`, `cce@18.0.0`, `gcc@13.2.1`, `gcc@12.3.0`, `nvhpc@24.3` |
 | Isambard 3 MACS (x86_64) | `aocc@4.2.0`, `cce@17.0.1`, `gcc@13.2.1`, `gcc@12.3.0`, `nvhpc@24.5` |
+| BlueCrystal 5 (`rocky9-x86_64`) | `gcc@11.5.0` |
 
 ---
 
@@ -272,5 +281,5 @@ Related skills: `modules` (compilers and programming environments), `mpi`
 - [Spack FAQ](https://spack.readthedocs.io/en/latest/frequently_asked_questions.html)
 - [buildit repository](https://github.com/isambard-sc/buildit)
 - [Isambard Spack setup guide](https://docs.isambard.ac.uk/user-documentation/guides/spack/setup/)
-- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
+- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/)
 - [Isambard modules guide](https://docs.isambard.ac.uk/user-documentation/guides/modules/)
