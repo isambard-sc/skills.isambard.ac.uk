@@ -25,7 +25,7 @@ compatibility: >
   browser step of clifton auth must be done by the user.
 metadata:
   author: isambard-sc
-  version: "1.0"
+  version: "1.1"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/login/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/shortname/
@@ -309,7 +309,7 @@ that MobaXterm fails silently without a valid certificate, so run
 
 | Symptom | Cause and fix |
 |---|---|
-| `Something went wrong: User short name is empty.` | Short name not set. Set it in the portal (step 5). If it's set but the error persists, log out of the portal, then sign out at https://account.isambard.ac.uk, and log in again. |
+| `Something went wrong: User short name is empty.` | Short name not set. Set it in the portal (step 5). If it can't be set, check the user is in the BriCS portal (not e.g. the AIRR portal) and refresh the browser window. If it's set but the error persists, log out of the portal, then sign out at https://account.isambard.ac.uk, and log in again. |
 | `clifton: command not found` | Not installed, or not on `$PATH` (some Linux systems lack `~/.local/bin` in `$PATH`). Add it to `$PATH`, move `clifton` to a directory on `$PATH`, or run it by path. |
 | "You are not authorised to connect" in the portal | Award not active yet (up to 5 working days after any embargo), or logged in with a different email address from the one invited. The error shows the address used. |
 | Invitation link doesn't work | Expired (the Project Lead resends it), sent to a different address from the one the institution gives MyAccessID (e.g. `ab12345@university.ac.uk` vs `first.last@...`; the Project Lead must re-invite at the right address), or an outage (check https://docs.isambard.ac.uk/service-status/). |
