@@ -25,7 +25,7 @@ compatibility: >
   account and token, which the user sets up.
 metadata:
   author: isambard-sc
-  version: "1.0"
+  version: "1.1"
   source_url: https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-training/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-inference/
@@ -92,8 +92,8 @@ Environment (uv, from the tutorial; versions are its tested pins). For other
 frameworks and single-GPU installs, see the `ml-packages` skill.
 
 ```bash
-uv venv --seed --python=3.10
-srun --nodes=1 --gpus=1 --pty uv pip install torch==2.9.0 torchvision transformers --extra-index-url https://download.pytorch.org/whl/cu128
+uv venv --seed --python=3.12
+srun --nodes=1 --gpus=1 --pty uv pip install torch==2.10.0 torchvision transformers --extra-index-url https://download.pytorch.org/whl/cu129
 source .venv/bin/activate
 srun --nodes=1 --gpus=1 python3 -c "import torch; print(torch.cuda.is_available())"
 ```
