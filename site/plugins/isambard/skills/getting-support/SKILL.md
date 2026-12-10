@@ -14,7 +14,7 @@ compatibility: >
   the helpdesk and status pages are reachable from any browser.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/getting_support/
   supplementary_urls:
     - https://docs.isambard.ac.uk/service-status/
@@ -55,12 +55,18 @@ https://docs.isambard.ac.uk/user-documentation/faqs/
   job IDs, timestamps) and tell them to write the ticket themselves, in
   their own words. If you investigated the problem with them, have them
   summarise the outcome in their own words rather than pasting your output.
+- **Preserve diagnostic evidence before rerunning.** If a job failed or
+  produced unexpected results, have the user note its Slurm job ID and the
+  paths to its output (stdout/stderr) files *before* rerunning, resubmitting
+  or deleting anything — that evidence is gone once overwritten. Describe
+  what actually happened ("the job printed `X` and exited with code `Y`"),
+  not a guessed cause.
 
 ## Overview
 
 BriCS (Bristol Centre for Supercomputing) provides support for Isambard-AI
 and Isambard 3 through a web-based helpdesk. The
-helpdesk is built on Zammad and reached at https://support.isambard.ac.uk,
+helpdesk is reached at https://support.isambard.ac.uk,
 using federated login via institutional identity (the same login used for
 Isambard systems).
 
@@ -93,17 +99,17 @@ raise a ticket — wait for the status page to be updated instead.
    Alongside the description include:
    - The **project name** (as shown on the BriCS portal)
    - The **facility or service** involved (e.g. Isambard-AI, Isambard 3,
-     BriCS portal, BriCS helpdesk)
+     BlueCrystal 5, BriCS portal, BriCS helpdesk)
    - The **UNIX username** for the project, if relevant (form
-     `USER.PROJECT`, e.g. `grace.cobol`)
+     `USER.PROJECT`, e.g. `grace.u5a`)
+   - If the issue relates to a job, the **Slurm job ID** and the paths to
+     its output and error files
    - The exact command(s) run
-   - Full diagnostic information — paste the actual error output, including
-     tracebacks or stack traces, rather than describing it generically
    - When the issue occurred
 4. Attach supporting material if helpful — a screenshot, or a `.txt` file
    of the terminal session (job ID, `sacct`/`squeue` output, error logs).
 5. Leave **State** set to "new" and click **Create**. A member of the
-   Isambard team will respond during normal working hours. The University
+   BriCS team will respond during normal working hours. The University
    of Bristol closure days (usually next to public holidays) are not
    working days.
 
@@ -115,10 +121,8 @@ existing ticket.
 
 ## After Submitting a Ticket
 
-- Optionally opt in to **email notifications** for ticket updates — this
-  option is available when creating a ticket or posting a reply on
-  https://support.isambard.ac.uk. Replying to a notification email does
-  **not** update the ticket; reply through the helpdesk.
+- Replying to an automated helpdesk email does **not** update the ticket;
+  reply through https://support.isambard.ac.uk.
 - After a ticket is closed it can still be replied to for **48 hours**;
   after that, open a new ticket.
 - The ticket interface is a web chat — add further information, logs, or
