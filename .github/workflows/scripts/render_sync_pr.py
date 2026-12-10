@@ -146,17 +146,28 @@ def show_path(path):
     return re.sub(r"([\\`*_\[\]()<>@!#|~])", r"\\\1", clean(path, 200))
 
 
-def docs_link(h):
-    links = []
-    for url in h["urls"]:
-        text = url[len(DOCS_SITE):].strip("/")
-        if h.get("section"):
-            title, anchor = h["section"]
-            links.append(f"[{text} › {clean(title, 120)}]({url}#{anchor})")
-        else:
-            links.append(f"[{text}]({url})")
+def page_link(h):
+    """One link per docs page (or included file), without a section anchor."""
+    links = [f"[{url[len(DOCS_SITE):].strip('/')}]({url})" for url in h["urls"]]
     prefix = "" if h["is_page"] else f"`{h['path'].rsplit('/', 1)[-1]}`, included in "
     return prefix + ", ".join(links)
+
+
+def docs_by_page(b, hunks):
+    """Docs hunks grouped by page: one link per page, then each hunk's diff,
+    labelled with its section heading only when the heading changes."""
+    pages = {}
+    for h in hunks:
+        pages.setdefault((h["path"], tuple(h["urls"])), []).append(h)
+    for group in pages.values():
+        b.line(f"**Docs** · {page_link(group[0])}")
+        last = None
+        for h in group:
+            title = clean(h["section"][0], 120) if h.get("section") else None
+            if title and title != last:
+                b.line(f"*› {title}*")
+            last = title
+            b.diff_block(h["lines"])
 
 
 def overlaps(hunk, start, end):
@@ -263,10 +274,8 @@ def main():
         n += 1
         b.line(f"### {n}. {clean(change.get('title'), 120) or 'Change'}")
         b.line()
-        for i in ids:
-            used_docs.add(i)
-            b.line(f"**Docs** · {docs_link(docs[i])}")
-            b.diff_block(docs[i]["lines"])
+        used_docs.update(ids)
+        docs_by_page(b, [docs[i] for i in ids])
         if not ids:
             b.line("**Docs** · no docs change given")
         for path, start, end in srefs:
@@ -306,9 +315,7 @@ def main():
         b.line()
         b.line("The agent's answer didn't account for these. Check them against the docs as well.")
         b.line()
-        for i in left_docs:
-            b.line(f"**Docs** · {docs_link(docs[i])}")
-            b.diff_block(docs[i]["lines"])
+        docs_by_page(b, [docs[i] for i in left_docs])
         for h in left_skill:
             b.line(f"**Skill** · {b.skill_link(h['path'], h['start'], h['end'])}")
             b.diff_block(h["lines"])
