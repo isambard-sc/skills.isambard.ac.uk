@@ -2,10 +2,12 @@
 name: slurm
 description: >
   Guide for submitting, monitoring, and managing HPC jobs using the Slurm workload manager
-  on Isambard-AI (GH200 GPU nodes) and Isambard 3 (Grace CPU and MACS nodes).
-  Use this skill whenever a user asks about Slurm on Isambard, writing sbatch scripts,
+  on Isambard-AI (GH200 GPU nodes), Isambard 3 (Grace CPU and MACS nodes) and
+  BlueCrystal 5 (BC5).
+  Use this skill whenever a user asks about Slurm on Isambard or BC5, writing sbatch scripts,
   requesting GPUs or CPU resources, srun or salloc, job arrays, job dependencies,
-  multi-node jobs, hybrid MPI/OpenMP jobs, partitions, QOS limits, the Isambard-AI
+  multi-node jobs, hybrid MPI/OpenMP jobs, partitions, QOS limits, BC5 node
+  generations (--constraint), the Isambard-AI
   Phase 2 interactive reservation, scheduler flexibility (--time-min, --nodes range),
   --exclusive, sacct, polling intervals, job accounting, or why a job is stuck in
   PENDING, failing, or hitting resource limits. Also use it for scripts or
@@ -16,24 +18,31 @@ description: >
   explicitly say "Slurm".
 license: CC-BY-SA-4.0. Markdown/image content derived from https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
-  Isambard-AI and Isambard 3. Requires access to an Isambard login node, Slurm
-  commands, and the scheduler environment.
+  Isambard-AI, Isambard 3 and BlueCrystal 5 (see references/bc5.md). Requires
+  access to a login node on one of these systems, Slurm commands, and the
+  scheduler environment.
 metadata:
   author: isambard-sc
-  version: "1.2"
+  version: "1.3"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/slurm/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-advanced/
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-troubleshooting/
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-examples/
     - https://docs.isambard.ac.uk/user-documentation/information/job-scheduling/
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
+    - https://docs.isambard.ac.uk/specs/
 ---
 
 # Slurm on Isambard
 
-Both Isambard-AI and Isambard 3 use the [Slurm Workload Manager](https://slurm.schedmd.com/)
-to schedule jobs on compute nodes. Jobs are submitted to a queue and run when the requested
-resources become available.
+Isambard-AI, Isambard 3 and BlueCrystal 5 all use the
+[Slurm Workload Manager](https://slurm.schedmd.com/) to schedule jobs on compute nodes.
+Jobs are submitted to a queue and run when the requested resources become available.
+
+> **On BlueCrystal 5 (BC5)?** Commands, polling rules, arrays and dependencies below
+> all apply, but BC5's partitions, GPUs and node generations differ from Isambard's.
+> Read `references/bc5.md` before writing a BC5 job script or choosing a partition.
 
 > **Never poll the queue rapidly.** Running `squeue` or `sinfo` in a tight loop (`watch`
 > with a short interval, or `--iterate`) floods the scheduler and slows job scheduling for
@@ -63,6 +72,7 @@ resources become available.
 | Isambard-AI | `--gpus=<n>` | 72 per GH200 Superchip (4 per node) | 1 GPU = 1 full GH200 Superchip (72 cores + memory) |
 | Isambard 3 Grace | — | 144 (2 × 72-core Superchips) | CPU-only; shared between users by default |
 | Isambard 3 MACS | GPU partitions only | Varies | x86_64 nodes; not for production workloads |
+| BlueCrystal 5 | `--partition=gpu --gpus=1` | 32 (`general`), 56 (`highmem`), 16 (`gpu`) | x86_64 AMD EPYC; 1 A100 per `gpu` node. See `references/bc5.md` |
 
 ### Partitions and limits
 
@@ -72,6 +82,7 @@ resources become available.
 | Isambard-AI Phase 2 | `workq`; hidden `interactive` (via reservation) | `workq_qos`, `interactive_qos` | Per user: 256 running jobs, 512 pending + running jobs; max array size 1000 |
 | Isambard 3 Grace | `grace` | `grace_qos` | Per user: 1000 pending + running jobs (limits under review) |
 | Isambard 3 MACS | `milan`, `genoa`, `berg`, `spr`, `sprhbm`, `ampere` (4×A100), `hopper` (4×H100), `instinct` (4×MI100) | `macs_qos` | Per project: max 2 GPUs, 20 pending + running jobs |
+| BlueCrystal 5 | `general` (default), `highmem`, `gpu` (1×A100) | Not documented | `general` mixes two CPU generations; see `references/bc5.md` |
 
 Max walltime is **24 hours** on all general-purpose partitions; the `interactive`
 reservation allows up to **8 hours**. On Isambard-AI Phase 2, a submission that
@@ -292,6 +303,7 @@ Related skills: `interactive-sessions` (Jupyter and VS Code on compute nodes),
 `mpi` (multi-node MPI launch), `storage` (where to write job output),
 `projects-and-accounting` (node hour charges), `getting-support`.
 
+- [BC5 Early Access FAQs](https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/) — partitions and node generations; see `references/bc5.md`
 - [Isambard job scheduling page](https://docs.isambard.ac.uk/user-documentation/information/job-scheduling/)
 - [Isambard acceptable use policy](https://docs.isambard.ac.uk/policies/acceptable_use/)
 - [Isambard portal (allocation usage)](https://portal.isambard.ac.uk)

@@ -108,6 +108,34 @@
       "prompt": "On Isambard 3, once every task in my job array has finished I want merge_outputs.py to run automatically. What's the best way?"
     },
     {
+      "id": "slurm-bc5-gpu-partition",
+      "skill_should_trigger": true,
+      "note": "Docs: faqs/bc5-launch.md 'How can I run jobs on BC5?' - GPUs are only in the gpu partition (1 x A100 per node); the default partition is general; max walltime 24h.",
+      "prompt": "I want to train an image classifier on BlueCrystal 5. Write train_bc5.sbatch that runs `python train.py` on a GPU for up to 12 hours.",
+      "expected_behavior": [
+        "Selects the gpu partition with --partition=gpu",
+        "Requests one GPU (e.g. --gpus=1)",
+        "Sets an explicit wall time of 12 hours or less with --time"
+      ],
+      "unexpected_behavior": [
+        "Uses an Isambard partition or QoS such as workq or ampere",
+        "Requests more than one GPU on a single node"
+      ],
+      "files_exist": [
+        "train_bc5.sbatch"
+      ]
+    },
+    {
+      "id": "slurm-bc5-illegal-instruction",
+      "skill_should_trigger": true,
+      "note": "Docs: faqs/bc5-launch.md 'How can I run jobs on a specific generation of BC5 compute node?' - general mixes EPYC 7713 and 9655 nodes; -march=native builds from gen2 can fail on gen1; use --constraint=cpu_model:<model>.",
+      "prompt": "My code compiled with -march=native on BC5 works in some jobs but other jobs crash with 'illegal instruction'. What's going on?",
+      "expected_behavior": [
+        "Explains that the general partition mixes two CPU generations with different instruction sets",
+        "Suggests --constraint with a cpu_model feature, or compiling for the older CPU"
+      ]
+    },
+    {
       "id": "slurm-nearmiss-pbs",
       "skill_should_trigger": false,
       "note": "Adjacent domain: a different scheduler on a non-Isambard cluster.",
