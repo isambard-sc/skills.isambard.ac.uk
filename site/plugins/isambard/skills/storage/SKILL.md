@@ -1,9 +1,10 @@
 ---
 name: storage
 description: >
-  Guide for storage on BriCS Isambard facilities (Isambard-AI and Isambard 3,
-  including MACS). Covers the storage areas ($HOME, $SCRATCHDIR/$SCRATCH,
-  $PROJECTDIR, $PROJECTDIR_PUBLIC, $LOCALDIR), their paths, permissions,
+  Guide for storage on BriCS facilities (Isambard-AI, Isambard 3 including
+  MACS, and BlueCrystal 5). Covers the storage areas ($HOME,
+  $SCRATCHDIR/$SCRATCH, $PROJECTDIR, $PROJECTDIR_PUBLIC, $LOCALDIR), their
+  paths, permissions,
   capacity and file-count (inode) quotas, checking usage with lfs quota or du,
   data retention and deletion (including the 60-day scratch purge on
   Isambard 3 and deletion at project end), the lack of backups, a full $HOME
@@ -19,18 +20,20 @@ license: >
   CC-BY-SA-4.0. Markdown/image content derived from
   https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
-  Isambard-AI and Isambard 3 (Grace and MACS). Requires a shell on an
-  Isambard login or compute node. The storage environment variables are set
-  by the brics/userenv module, which is loaded by default.
+  Isambard-AI and Isambard 3 (Grace and MACS), where the storage environment
+  variables are set by the brics/userenv module (loaded by default); and
+  BlueCrystal 5, where they are not (see references/bc5.md). Requires a shell
+  on a login or compute node of one of these systems.
 metadata:
   author: isambard-sc
-  version: "1.0"
+  version: "1.1"
   source_url: https://docs.isambard.ac.uk/user-documentation/information/system-storage/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/information/environment_variables/
     - https://docs.isambard.ac.uk/user-documentation/tutorials/datasets-in-squashfs/
     - https://docs.isambard.ac.uk/user-documentation/guides/modules/
     - https://docs.isambard.ac.uk/user-documentation/faqs/
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
 ---
 
 # Storage on Isambard
@@ -40,6 +43,10 @@ Source docs:
 - https://docs.isambard.ac.uk/user-documentation/information/system-storage/
 - https://docs.isambard.ac.uk/user-documentation/tutorials/datasets-in-squashfs/
 - https://docs.isambard.ac.uk/user-documentation/information/environment_variables/
+
+> **On BlueCrystal 5 (BC5)?** Only `$HOME` is set: `$SCRATCHDIR`, `$PROJECTDIR`
+> and the other storage variables below are empty, and there is no `$LOCALDIR`.
+> Read `references/bc5.md` before writing paths into a BC5 script.
 
 ## ⚠️ Critical Rules
 
@@ -58,7 +65,9 @@ Source docs:
   every project. Never put sensitive, personal or restrictively licensed data
   or software there, even briefly.
 - **Use environment variables, not hard-coded paths**, e.g. `$SCRATCHDIR`
-  rather than `/scratch/<PROJECT>/<USER>.<PROJECT>`.
+  rather than `/scratch/<PROJECT>/<USER>.<PROJECT>`. **Except on BC5**, where
+  the variables are not set: use the paths or set the variables first (see
+  `references/bc5.md`).
 - **Quota increases go to the allocator, not BriCS.** BriCS can't grant
   larger quotas (see the `projects-and-accounting` skill).
 
@@ -70,7 +79,7 @@ Source docs:
 | `$SCRATCHDIR` (alias `$SCRATCH`) | Yes | Your working data for running jobs: checkpoints, intermediate files, container images | Isambard 3: 60 days since last access. Isambard-AI: project end |
 | `$PROJECTDIR` | Yes | Data shared within the project: datasets, shared Conda environments, shared container images | Project end |
 | `$PROJECTDIR_PUBLIC` | Yes | Sharing files read-only with other projects | Project end |
-| `$LOCALDIR` | No, local to one node | Fast temporary space where the shared filesystem is unsuitable (e.g. building rootless containers) | End of job (compute) or session (login) |
+| `$LOCALDIR` | No, local to one node | Fast temporary space where the shared filesystem is unsuitable (e.g. building rootless containers). Not available on BC5 | End of job (compute) or session (login) |
 
 - On compute nodes `$LOCALDIR` is usually a tmpfs RAM disk: very fast, but
   its capacity comes out of the node's memory. On login nodes it is on local
@@ -96,13 +105,13 @@ separate `$HOME` directories.
 
 ### Capacity
 
-| Area | Isambard-AI | Isambard 3 |
-|---|---|---|
-| `$HOME` | 100 GiB (on NFS on Phase 2) | 100 GiB |
-| `$PROJECTDIR` | 200 TiB | 20 TiB |
-| `$SCRATCHDIR` | 5 TiB | 5 TiB |
-| `$LOCALDIR`, compute node | 48 GiB | 512 GiB |
-| `$LOCALDIR`, login node | 512 GiB | 512 GiB |
+| Area | Isambard-AI | Isambard 3 | BlueCrystal 5 |
+|---|---|---|---|
+| `$HOME` | 100 GiB (on NFS on Phase 2) | 100 GiB | 100 GiB |
+| `$PROJECTDIR` | 200 TiB | 20 TiB | 20 TiB |
+| `$SCRATCHDIR` | 5 TiB | 5 TiB | 5 TiB |
+| `$LOCALDIR`, compute node | 48 GiB | 512 GiB | Not available |
+| `$LOCALDIR`, login node | 512 GiB | 512 GiB | Not available |
 
 ### File count (inodes)
 
@@ -237,6 +246,7 @@ architectures); use virtual environments instead.
 | `$LOCALDIR` or `$TMPDIR` missing in a JupyterHub session | Check https://docs.isambard.ac.uk/service-status/known_issues/ for current advice. |
 | Software breaks on MACS but works on Grace (or vice versa) | Shared `$HOME`: guard `.bashrc` by architecture and use virtual environments, not `pip install --user`. |
 | Need more space | The allocator decides quotas, not BriCS. |
+| On BC5, a script writes to the wrong place or `cd $SCRATCHDIR` goes to `$HOME` | Storage variables aren't set on BC5. Use the paths or set them first; see `references/bc5.md`. |
 
 ## Further Reading
 
@@ -247,5 +257,6 @@ keep images), `getting-support`.
 - Storage spaces: https://docs.isambard.ac.uk/user-documentation/information/system-storage/
 - Packaging datasets with SquashFS: https://docs.isambard.ac.uk/user-documentation/tutorials/datasets-in-squashfs/
 - Environment variables: https://docs.isambard.ac.uk/user-documentation/information/environment_variables/
+- BC5 Early Access FAQs (storage and known issues): https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/ — see `references/bc5.md`
 - File transfer: https://docs.isambard.ac.uk/user-documentation/guides/file_transfer/
 - Data Privacy Policy (data retention): https://docs.isambard.ac.uk/policies/data_privacy/
