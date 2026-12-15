@@ -67,7 +67,7 @@ CPU job on the default `general` partition:
 #SBATCH --job-name=my_job
 #SBATCH --output=my_job_%j.out
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=2
 #SBATCH --time=01:00:00
 
 hostname
