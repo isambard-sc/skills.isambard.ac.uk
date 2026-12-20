@@ -45,7 +45,7 @@ Add the Isambard marketplace:
 /plugin marketplace add https://github.com/isambard-sc/skills.isambard.ac.uk
 ```
 
-Install the `isambard` plugin from the marketplace:
+Install the `isambard` plugin. It includes all the skills listed above.
 
 ```
 /plugin install isambard@isambard-skills
@@ -67,10 +67,10 @@ Or add to your project's `.claude/settings.json` to enable automatically:
 }
 ```
 
-Reload skills to find and activate skills provided by Isambard plugin:
+Reload the plugin in the current session.
 
 ```
-/reload-skills
+/reload-plugins
 ```
 
 View skills provided by Isambard plugin:
