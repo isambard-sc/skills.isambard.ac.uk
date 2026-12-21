@@ -2,8 +2,9 @@
 name: modules
 description: >
   Guide for using the modules system, programming environments, compilers, and profiling tools
-  on Isambard AI (BriCS) supercomputers (Isambard-AI and Isambard 3).
-  Use this skill whenever a user asks about loading modules on Isambard, the Cray Programming
+  on BriCS supercomputers (Isambard-AI, Isambard 3 and BlueCrystal 5).
+  Use this skill whenever a user asks about loading modules on Isambard or BC5, EESSI on
+  BC5, finding pre-installed software, the Cray Programming
   Environment (PrgEnv-gnu, PrgEnv-cray), compiler wrappers (cc, CC, ftn), GCC or NVIDIA
   compilers, compiler flags for Arm/Grace (neoverse-v2), BriCS-supplied modules (brics/nccl,
   brics/tmux, etc.), profiling with gprof, Cray perftools, or Nvidia Nsight Systems.
@@ -12,17 +13,26 @@ description: >
   doesn't explicitly say "modules".
 license: CC-BY-SA-4.0. Markdown/image content derived from https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
-  Isambard-AI and Isambard 3. Requires access to an Isambard login node and the
-  Cray Programming Environment module system.
+  Isambard-AI and Isambard 3 (Cray Programming Environment); BlueCrystal 5
+  (GNU 12 and EESSI modules, see references/bc5.md). Requires access to a
+  login node on one of these systems.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/modules/
+  supplementary_urls:
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
+    - https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-bc5/
 ---
 
 # Modules and Compilers on Isambard
 
 Both Isambard-AI and Isambard 3 are HPE/Cray systems and use the **Cray Programming Environment** for managing compilers, MPI, and scientific libraries through a modular software system.
+
+> **On BlueCrystal 5 (BC5)?** The Cray PE, `brics/*` modules and Arm compiler
+> flags below are not documented for BC5. No modules are loaded at login, the
+> compilers come from `gnu12`, and pre-built software comes from EESSI. Read
+> `references/bc5.md` instead.
 
 ---
 
@@ -212,10 +222,11 @@ For the CUDA toolkit itself, see the `cuda` skill.
 
 ## Related Resources
 
-Related skills: `mpi` (Cray MPICH), `cuda` (CUDA toolkit and NVIDIA HPC SDK),
+Related skills: `mpi` (Cray MPICH; OpenMPI on BC5), `cuda` (CUDA toolkit and NVIDIA HPC SDK),
 `nccl` (`brics/nccl`), `spack` (building software with these compilers).
 
 - [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
 - [Isambard Spack guide](https://docs.isambard.ac.uk/user-documentation/guides/spack/)
+- [BC5 Early Access FAQs](https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/) — EESSI on BC5; see `references/bc5.md`
 - [Cray Programming Environment docs](https://cpe.ext.hpe.com/docs/latest)
 - [NVIDIA Grace Performance Tuning Guide](https://docs.nvidia.com/grace-perf-tuning-guide/index.html)
