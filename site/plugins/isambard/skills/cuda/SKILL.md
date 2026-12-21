@@ -17,9 +17,10 @@ compatibility: >
   resources, and CUDA toolkit or container runtime support.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/gpus_and_cuda/
   supplementary_urls:
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
     - https://docs.isambard.ac.uk/user-documentation/guides/containers/apptainer/
     - https://docs.isambard.ac.uk/user-documentation/guides/modules/
     - https://docs.isambard.ac.uk/specs/
@@ -36,6 +37,13 @@ a specific CUDA toolkit version.
 > GPUs. Isambard 3 MACS has x86 GPU partitions (`ampere`: 4× A100 SXM4, `hopper`:
 > 4× H100 PCIe, `instinct`: 4× AMD MI100) — this guide does not cover them; see the
 > [specs page](https://docs.isambard.ac.uk/specs/).
+
+> **On BlueCrystal 5 (BC5)?** BC5's GPUs are NVIDIA A100s on `x86_64` nodes
+> (the `gpu` partition, one A100 per node), and the docs say the GH200 and
+> `aarch64` instructions don't apply there.
+> Don't apply this skill's GH200, `sm_90`, `aarch64` or forward-compatibility
+> advice on BC5. The docs don't cover CUDA on BC5: check `module avail` and
+> EESSI (see the `modules` skill), and the `slurm` skill for BC5 GPU jobs.
 
 ---
 
