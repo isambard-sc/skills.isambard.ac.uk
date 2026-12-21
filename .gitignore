@@ -23,3 +23,6 @@ __pycache__/
 *.pyc
 # skillscope run reports
 .skillscope/
+
+# Built from README.md by .github/workflows/scripts/build_site.py
+site/index.html

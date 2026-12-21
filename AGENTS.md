@@ -27,8 +27,11 @@ Claude Code plugin or copy them into other agent tools (see `README.md`).
 
 - Skills: `site/plugins/<plugin>/skills/<skill>/SKILL.md`, with optional
   `references/`, `scripts/` and `assets/` alongside.
-- Indexes that must list every skill: `site/marketplace.json`,
-  `site/index.html` and the tables and example transcripts in `README.md`.
+- Indexes that must list every skill: `site/marketplace.json` and the
+  tables and example transcripts in `README.md`.
+- The site's landing page, `site/index.html`, is built from `README.md` by
+  `.github/workflows/scripts/build_site.py` and isn't committed. Edit the
+  README's `<!-- site:... -->` regions for its content.
 - CI checks: `.github/workflows/validate.yml` and the scripts it runs in
   `.github/workflows/scripts/`.
 

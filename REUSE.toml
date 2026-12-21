@@ -42,10 +42,7 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 [[annotations]]
 # Code and tooling
-path = [
-  ".github/workflows/**",
-  "site/index.html",
-]
+path = ".github/workflows/**"
 SPDX-FileCopyrightText = "© 2026 University of Bristol"
 SPDX-License-Identifier = "MIT"
 

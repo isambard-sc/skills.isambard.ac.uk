@@ -139,7 +139,7 @@ When adding a new skill, create a new folder in `./site/plugins/<plugin-name>/sk
 
 The `./site/plugins/<plugin-name>/.claude-plugin/plugin.json` file is able to auto-discover skills in the `skills/` folder, so no changes are needed to that file when adding a new skill.
 
-Also update the `./site/marketplace.json` file to add an entry for the new skill, and `./site/index.html` to add a new skill card.
+Also update the `./site/marketplace.json` file to add an entry for the new skill, and add a row to the skills table in `README.md`: the site's skill cards are built from that table.
 
 ## Updating `./site/marketplace.json`
 
@@ -157,27 +157,21 @@ Use the canonical `https://skills.isambard.ac.uk/...` URL — never the raw GitH
 
 ---
 
-## Updating `./site/index.html`
+## The site's landing page
 
-The main page at `./site/index.html` lists all available skills with a short
-description and a link to the skill file. When adding or updating a skill:
+`./site/index.html` is built from `README.md` by
+`.github/workflows/scripts/build_site.py`, using the layout in
+`.github/workflows/scripts/site_template.html`. It is gitignored: never edit
+or commit it.
 
-1. Open `./site/index.html`.
-2. Locate the `<div class="skills-grid">` element inside the `<section id="skills">` section.
-3. Add a new `<div class="skill-card">` block following this template:
-
-```html
-<div class="skill-card">
-  <h3><Skill Name></h3>
-  <p>
-    <Short description of what the skill covers — one to two sentences.>
-  </p>
-  <a href="plugins/<plugin-name>/skills/<skill-name>/SKILL.md">View skill file &rarr;</a>
-</div>
-```
-
-4. Keep the skill cards in alphabetical order.
-5. Do **not** change the site's CSS or layout when adding a skill card.
+- The skill cards come from the `README.md` skills table (the
+  `<!-- site:skills -->` region), sorted by name. Add or update the table row.
+- The about and install text come from the `<!-- site:about -->` and
+  `<!-- site:install -->` regions.
+- To preview the page, run
+  `pip install markdown && python3 .github/workflows/scripts/build_site.py`
+  and open `site/index.html`.
+- Do **not** change the template's CSS or layout when adding a skill.
 
 ---
 
@@ -189,8 +183,7 @@ When creating a new skill, complete the following steps in order:
 - [ ] Create the directory `site/plugins/<plugin-name>/skills/<skill-name>/`
 - [ ] Create `site/plugins/<plugin-name>/skills/<skill-name>/SKILL.md` with YAML frontmatter and the required sections listed above
 - [ ] Add an entry to `site/marketplace.json` `skills` array
-- [ ] Add a skill card to `site/index.html`
-- [ ] Update `README.md` skills table
+- [ ] Update `README.md` skills table (the site's skill cards are built from it)
 - [ ] Update the skill count and name lists in `README.md`'s example CLI transcripts (the `/skills` output and the Cursor `Skills: N (...)` line) — `validate.yml` checks these against the skills on disk and will fail the build if they're stale
 
 ---
@@ -200,7 +193,7 @@ When creating a new skill, complete the following steps in order:
 - Edit `site/plugins/<plugin-name>/skills/<skill-name>/SKILL.md` directly.
 - Increment `metadata.version` in the frontmatter for significant changes.
 - Update the `"description"` in both `marketplace.json` files if the summary changed.
-- Update the skill card description in `index.html` if the summary changed.
+- Update the skill's row in the `README.md` skills table if the summary changed: the site's skill card uses it.
 - Do **not** rename or move skill files once published — existing integrations may already reference the URL.
 
 ---
