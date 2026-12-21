@@ -20,20 +20,21 @@ license: >
   https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
   JupyterHub: Isambard-AI Phase 2 only. Jupyter over an SSH tunnel:
-  Isambard-AI Phase 1, Phase 2 and Isambard 3 Grace. VS Code tunnels:
-  Isambard-AI, Isambard 3 (Grace, MACS) and BlueCrystal 5. Requires Clifton
-  SSH access for everything except JupyterHub, and a GitHub account for VS
-  Code tunnels. Browser sign-in and GitHub device authentication must be
-  done by the user.
+  Isambard-AI Phase 1, Phase 2, Isambard 3 Grace and BlueCrystal 5. VS Code
+  tunnels: Isambard-AI, Isambard 3 (Grace, MACS) and BlueCrystal 5. Requires
+  Clifton SSH access for everything except JupyterHub, and a GitHub account
+  for VS Code tunnels. Browser sign-in and GitHub device authentication must
+  be done by the user.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/jupyterhub/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/jupyter/
     - https://docs.isambard.ac.uk/user-documentation/guides/vscode/
     - https://docs.isambard.ac.uk/user-documentation/guides/slurm-advanced/
     - https://docs.isambard.ac.uk/user-documentation/information/how-isambard-works/
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
 ---
 
 # Interactive Sessions on Isambard
@@ -71,7 +72,7 @@ Source docs:
 | Method | Systems | Best for |
 |---|---|---|
 | JupyterHub (web form) | Isambard-AI Phase 2 | Notebooks without the command line. JupyterHub submits the Slurm job. |
-| JupyterLab job + SSH tunnel | Isambard-AI Phase 1, Phase 2, Isambard 3 Grace | Notebooks on systems without JupyterHub, or full control of the job script |
+| JupyterLab job + SSH tunnel | Isambard-AI Phase 1, Phase 2, Isambard 3 Grace, BlueCrystal 5 | Notebooks on systems without JupyterHub, or full control of the job script |
 | VS Code tunnel job | Isambard-AI, Isambard 3 (Grace, MACS), BlueCrystal 5 | Editing and debugging in VS Code on a compute node |
 | Shell on a compute node | All | Command-line work: `srun --pty` or the Phase 2 `interactive` reservation (see the `slurm` skill) |
 
@@ -129,8 +130,8 @@ output and the log (see the `getting-support` skill).
 
 ## JupyterLab as a job with an SSH tunnel
 
-Use on Isambard-AI Phase 1, Isambard 3 Grace, or Phase 2 when not using
-JupyterHub. Requires Conda in the user's home (see the `python` skill).
+Use on Isambard-AI Phase 1, Isambard 3 Grace, BlueCrystal 5, or Phase 2 when
+not using JupyterHub. Requires Conda in the user's home (see the `python` skill).
 
 ### 1. Create the Jupyter environment (login node, once)
 
@@ -183,6 +184,28 @@ Per system:
 | Isambard-AI Phase 2 | `hsn.ai-p2.isambard.ac.uk` | `10.242.x.y` | `--gpus=1` |
 | Isambard 3 Grace | `hsn.cm.i3.isambard.ac.uk` | `10.243.x.y` | `--ntasks=1 --mem=0 --exclusive` (whole node, no `--gpus`) |
 
+**BlueCrystal 5** has no Slingshot network: the server listens on the compute
+node's internal network address (`192.168.x.y`). The docs' BC5 script takes a
+whole node in the default partition:
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=jupyter_user_session
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --mem=0      # all memory on the node
+#SBATCH --exclusive  # whole node
+#SBATCH --time=01:00:00
+
+source ~/miniforge3/bin/activate jupyter-user-env
+
+LISTEN_IP=$(hostname --all-ip-addresses | awk '{print $1}')
+LISTEN_PORT=8888
+
+set -o xtrace
+jupyter lab --no-browser --ip="${LISTEN_IP}" --port="${LISTEN_PORT}"
+```
+
 Adjust `--time` and resources to the planned work, then
 `sbatch <script>` and note the job ID.
 
@@ -204,8 +227,11 @@ Using the Clifton-generated host alias (see the `login` skill):
 ssh -T -L localhost:8888:<IP_ADDRESS>:<PORT> <PROJECT>.aip2.isambard
 ```
 
-Use `<PROJECT>.aip1.isambard` on Phase 1 and `<PROJECT>.3.isambard` on
-Isambard 3. The command prints nothing when it works; leave it running.
+Use `<PROJECT>.aip1.isambard` on Phase 1, `<PROJECT>.3.isambard` on
+Isambard 3 and `<PROJECT>.bc5.digital-labs` on BlueCrystal 5. For BC5, the
+user must be on the University of Bristol VPN when off campus or on a network
+other than eduroam. The command prints nothing when it works; leave it
+running.
 Then open `http://localhost:8888/lab?token=<TOKEN>` in a browser.
 
 ### 5. Stop
