@@ -30,7 +30,10 @@ jobs:
           python-version: "3.x"
 
       - name: Install dependencies
-        run: pip install pyyaml
+        run: pip install pyyaml 'markdown>=3.5,<4'
+
+      - name: Build site/index.html from README.md
+        run: python3 .github/workflows/scripts/build_site.py
 
       - name: Check URLs resolve to files in the working tree
         run: |
@@ -82,7 +85,7 @@ jobs:
       - name: Check SKILL.md directory names and frontmatter schema
         run: python3 .github/workflows/scripts/check_skill_frontmatter.py
 
-      - name: Check every skill is indexed in marketplace.json, index.html, and README
+      - name: Check every skill is indexed in marketplace.json and README
         run: python3 .github/workflows/scripts/check_skill_indexes.py
 
       - name: Check README example transcripts match the skills on disk

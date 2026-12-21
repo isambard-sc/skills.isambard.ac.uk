@@ -3,16 +3,19 @@
 A curated collection of **AI agent skills** for Isambard HPC systems,
 served at [skills.isambard.ac.uk](https://skills.isambard.ac.uk).
 
+<!-- site:about -->
 Agent skills are plain Markdown instruction files that teach AI coding
 assistants (such as [Claude Code](https://claude.ai/code)) how to perform
 specific tasks correctly in your environment. Loading a skill gives the
 agent up-to-date, site-specific knowledge without you having to explain
 the environment from scratch every session.
+<!-- /site:about -->
 
 ---
 
 ## Available Skills
 
+<!-- site:skills -->
 | Skill | Description | URL |
 |---|---|---|
 | [Logging In](site/plugins/isambard/skills/login/SKILL.md) | Log in to Isambard-AI, Isambard 3 and BlueCrystal 5 over SSH with Clifton. Covers first-time portal setup, the UNIX short name, SSH certificates, login node rules and limits, and common login errors | `https://skills.isambard.ac.uk/plugins/isambard/skills/login/SKILL.md` |
@@ -32,14 +35,17 @@ the environment from scratch every session.
 | [Interactive Sessions](site/plugins/isambard/skills/interactive-sessions/SKILL.md) | Run Jupyter and VS Code on Isambard compute nodes. Covers JupyterHub on Isambard-AI Phase 2, JupyterLab over an SSH tunnel, custom Jupyter kernels, and VS Code remote tunnels | `https://skills.isambard.ac.uk/plugins/isambard/skills/interactive-sessions/SKILL.md` |
 | [ML Packages](site/plugins/isambard/skills/ml-packages/SKILL.md) | Install and run GPU-accelerated machine learning packages on Isambard-AI. Covers PyTorch, TensorFlow, JAX, Flash-Attention and vLLM with pip, Conda or NGC containers, and AlphaFold 2 with ColabFold | `https://skills.isambard.ac.uk/plugins/isambard/skills/ml-packages/SKILL.md` |
 | [Distributed Training](site/plugins/isambard/skills/distributed-training/SKILL.md) | Train, fine-tune and serve models across GPUs and nodes on Isambard-AI. Covers multi-node PyTorch DDP with srun and NCCL, LLM pre-training with Megatron Bridge, QLoRA fine-tuning, and vLLM serving with Ray | `https://skills.isambard.ac.uk/plugins/isambard/skills/distributed-training/SKILL.md` |
+<!-- /site:skills -->
 
 ---
 
 ## Using a Skill
 
+<!-- site:install -->
 ### Claude Code
 
-Add the Isambard marketplace:
+Run these commands one at a time in Claude Code. Add the Isambard
+marketplace:
 
 ```
 /plugin marketplace add https://github.com/isambard-sc/skills.isambard.ac.uk
@@ -51,29 +57,13 @@ Install the `isambard` plugin. It includes all the skills listed above.
 /plugin install isambard@isambard-skills
 ```
 
-Or add to your project's `.claude/settings.json` to enable automatically:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "isambard-skills": {
-      "source": {
-        "source": "url",
-        "url": "https://skills.isambard.ac.uk/.claude-plugin/marketplace.json"
-      }
-    }
-  },
-  "enabledPlugins": { "isambard@isambard-skills": true }
-}
-```
-
-Reload the plugin in the current session.
+If the skills don't appear, start a new session or run:
 
 ```
 /reload-plugins
 ```
 
-View skills provided by Isambard plugin:
+To list the skills the plugin provides, run `/skills`:
 
 ```
 /skills
@@ -104,6 +94,24 @@ View skills provided by Isambard plugin:
 
   Plugin skills are managed via /plugin
 
+```
+
+To offer the plugin to everyone working in a project, add this to the
+project's `.claude/settings.json`. Each person still has to trust the project
+folder, and may need to install the plugin once.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "isambard-skills": {
+      "source": {
+        "source": "github",
+        "repo": "isambard-sc/skills.isambard.ac.uk"
+      }
+    }
+  },
+  "enabledPlugins": { "isambard@isambard-skills": true }
+}
 ```
 
 ### Codex
@@ -247,8 +255,14 @@ $ agy plugin enable isambard
 
 ### Other agent-based tools
 
-Paste the skill URL into the tool's context or skill configuration. The
-raw Markdown content is served directly from this site.
+Paste the skill URL into the tool's context or skill configuration. Skill
+files are served from skills.isambard.ac.uk as plain Markdown. Each skill's
+URL is listed under Available Skills; for example, the Slurm skill is at:
+
+```
+https://skills.isambard.ac.uk/plugins/isambard/skills/slurm/SKILL.md
+```
+<!-- /site:install -->
 
 ---
 
@@ -269,14 +283,16 @@ site/                        # All web-served content (GitHub Pages source)
           SKILL.md           # Slurm skill file (AgentSkills spec format)
         brics-hpc-ai-code/
           SKILL.md           # Responsible AI code / BriCS policy skill file (AgentSkills spec format)
-  index.html                 # Public site landing page
+  index.html                 # Public site landing page, built from README.md (not committed)
   marketplace.json           # Simple skills index for other agent tools
   CNAME                      # Custom domain configuration
 .github/
   agents/
     skills-agent.md          # Instructions for AI agents on creating skills
   workflows/
-    static.yml                # Deploys ./site to GitHub Pages
+    static.yml                # Builds site/index.html and deploys ./site to GitHub Pages
+    scripts/
+      build_site.py          # Builds site/index.html from README.md and site_template.html
     validate.yml               # CI checks: URL resolution, name/dir match, frontmatter schema
 .vscode/
   settings.json              # Word-wrap settings for Markdown/.chatagent files

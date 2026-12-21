@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Template for site/index.html: build_site.py fills the {{ }} placeholders
+     from README.md. Edit README.md for content and this file for layout. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isambard AI Skills</title>
+  <style>
+    :root {
+      --primary: #1a3a6b;
+      --accent: #0077cc;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #222222;
+      --muted: #555555;
+      --border: #dde1e7;
+      --code-bg: #eef0f3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 1.5rem;
+    }
+    header h1 { font-size: 1.8rem; font-weight: 700; }
+    header p {
+      margin-top: 0.5rem;
+      opacity: 0.85;
+      max-width: 680px;
+    }
+    main {
+      max-width: 860px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    p { margin-bottom: 0.75rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .skill-card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .skill-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .skill-card a { font-size: 0.85rem; font-weight: 600; }
+    code {
+      background: var(--code-bg);
+      border-radius: 4px;
+      padding: 0.15em 0.4em;
+      font-size: 0.88em;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    pre {
+      background: var(--code-bg);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+    pre code { background: none; padding: 0; font-size: 0.85em; }
+    h3 { font-size: 1.05rem; color: var(--primary); margin: 1.5rem 0 0.5rem; }
+    table { border-collapse: collapse; margin: 0.75rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.3rem 0.6rem; }
+    ol, ul { padding-left: 1.5rem; }
+    li { margin-bottom: 0.4rem; }
+    .note {
+      background: #e8f4fd;
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Isambard AI Skills</h1>
+  <p>
+    A curated collection of agent skills for working with Isambard HPC
+    systems — designed for use with Claude Code and other AI coding tools.
+  </p>
+</header>
+
+<main>
+
+  <section id="about">
+    <h2>What are Skills?</h2>
+{{ about }}
+    <p>
+      <a href="#install">Install the Isambard plugin</a> for the full
+      collection or open an individual skill below.
+    </p>
+    <div class="note">
+      For full Isambard documentation visit
+      <a href="https://docs.isambard.ac.uk" target="_blank">docs.isambard.ac.uk</a>.
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Available Skills</h2>
+    <div class="skills-grid">
+{{ skills }}
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install the skills</h2>
+{{ install }}
+  </section>
+
+</main>
+
+<footer>
+  &copy; Isambard SC &mdash;
+  <a href="https://github.com/isambard-sc/skills.isambard.ac.uk"
+     target="_blank">View on GitHub</a> &mdash;
+  <a href="https://docs.isambard.ac.uk" target="_blank">Full documentation</a>
+</footer>
+
+</body>
+</html>
