@@ -1,9 +1,9 @@
 ---
 name: interactive-sessions
 description: >
-  Guide for interactive sessions on compute nodes of BriCS Isambard
-  facilities (Isambard-AI Phase 1 and Phase 2, Isambard 3) with Jupyter and
-  VS Code. Covers the JupyterHub web service on Isambard-AI Phase 2
+  Guide for interactive sessions on compute nodes of BriCS facilities
+  (Isambard-AI Phase 1 and Phase 2, Isambard 3, BlueCrystal 5) with Jupyter
+  and VS Code. Covers the JupyterHub web service on Isambard-AI Phase 2
   (apps.isambard.ac.uk/aip2-jupyter, Server Options, the interactive
   reservation, checking time left, stopping the server, failed spawner jobs),
   running JupyterLab as a Slurm job and connecting through an SSH tunnel
@@ -20,10 +20,11 @@ license: >
   https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
   JupyterHub: Isambard-AI Phase 2 only. Jupyter over an SSH tunnel:
-  Isambard-AI Phase 1, Phase 2 and Isambard 3 Grace. VS Code tunnels: documented
-  for Isambard-AI, Isambard 3 (Grace, MACS) and BlueCrystal 5. Requires Clifton SSH access for everything except
-  JupyterHub, and a GitHub account for VS Code tunnels. Browser sign-in and
-  GitHub device authentication must be done by the user.
+  Isambard-AI Phase 1, Phase 2 and Isambard 3 Grace. VS Code tunnels:
+  Isambard-AI, Isambard 3 (Grace, MACS) and BlueCrystal 5. Requires Clifton
+  SSH access for everything except JupyterHub, and a GitHub account for VS
+  Code tunnels. Browser sign-in and GitHub device authentication must be
+  done by the user.
 metadata:
   author: isambard-sc
   version: "1.1"
@@ -71,7 +72,7 @@ Source docs:
 |---|---|---|
 | JupyterHub (web form) | Isambard-AI Phase 2 | Notebooks without the command line. JupyterHub submits the Slurm job. |
 | JupyterLab job + SSH tunnel | Isambard-AI Phase 1, Phase 2, Isambard 3 Grace | Notebooks on systems without JupyterHub, or full control of the job script |
-| VS Code tunnel job | Isambard-AI (documented) | Editing and debugging in VS Code on a compute node |
+| VS Code tunnel job | Isambard-AI, Isambard 3 (Grace, MACS), BlueCrystal 5 | Editing and debugging in VS Code on a compute node |
 | Shell on a compute node | All | Command-line work: `srun --pty` or the Phase 2 `interactive` reservation (see the `slurm` skill) |
 
 All of them go through Slurm, so all may wait in the queue; the browser or
