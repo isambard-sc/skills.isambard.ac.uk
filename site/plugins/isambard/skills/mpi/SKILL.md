@@ -1,8 +1,8 @@
 ---
 name: mpi
 description: >
-  Guide for using MPI on Isambard AI (BriCS) supercomputers (Isambard-AI and Isambard 3).
-  Use this skill whenever a user asks about MPI on Isambard, running multi-node MPI jobs,
+  Guide for using MPI on BriCS supercomputers (Isambard-AI, Isambard 3 and BlueCrystal 5).
+  Use this skill whenever a user asks about MPI on Isambard or BC5, running multi-node MPI jobs,
   Cray MPICH, cray-mpich, PrgEnv-gnu or PrgEnv-cray for MPI, the PMI or PMIx process
   manager interface, srun --mpi flags (cray_shasta, pmi2, pmix), installing OpenMPI or
   MPICH with conda or from source, mpi4py on Isambard, libfabric and Slingshot 11 MPI
@@ -11,13 +11,14 @@ description: >
   (mpicc, mpicxx, mpif90), or any multi-node communication setup on an HPE Cray system.
 license: CC-BY-SA-4.0. Markdown/image content derived from https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
-  Isambard-AI and Isambard 3. Requires access to an Isambard login node and the
-  Cray MPI environment.
+  Isambard-AI and Isambard 3 (Cray MPI environment); BlueCrystal 5 (OpenMPI, see
+  references/bc5.md). Requires access to a login node on one of these systems.
 metadata:
   author: isambard-sc
   version: "1.1"
-  source_url: https://docs.isambard.ac.uk/user-documentation/guides/mpi/
+  source_url: https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/
   supplementary_urls:
+    - https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-bc5/
     - https://docs.isambard.ac.uk/user-documentation/guides/python-advanced/
     - https://docs.isambard.ac.uk/user-documentation/guides/modules/
 ---
@@ -31,6 +32,10 @@ high-speed interconnect via `libfabric` to achieve optimal latency and bandwidth
 ```
 MPI application → libfabric → Slingshot 11 NIC → network
 ```
+
+> **On BlueCrystal 5 (BC5)?** BC5 is an `x86_64` OpenMPI/UCX cluster, not a Cray system,
+> so the Cray MPICH, `PrgEnv` and Slingshot advice below does not apply. Read
+> `references/bc5.md` instead. The `srun`-not-`mpirun` rule still holds.
 
 > **Never use `mpirun` or `mpiexec`.** Always launch MPI applications with `srun` so
 > you can supply the correct `--mpi` flag for the PMI type. Using `mpirun`/`mpiexec`
@@ -330,6 +335,8 @@ Related skills: `python` (Miniforge and Conda environments), `modules`
 (programming environments and compilers), `containers` (MPI in containers),
 `nccl` (GPU collectives), `slurm` (job scripts).
 
+- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/)
+- [BC5 MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-bc5/) — see `references/bc5.md`
 - [Isambard Known Issues](https://docs.isambard.ac.uk/service-status/known_issues/)
 - [Isambard Advanced Python guide](https://docs.isambard.ac.uk/user-documentation/guides/python-advanced/) — conda and `mpi4py`
 - [Isambard Modules and Compilers guide](https://docs.isambard.ac.uk/user-documentation/guides/modules/)

@@ -6,6 +6,12 @@
   ],
   "evaluations": [
     {
+      "id": "mpi-bc5-openmpi",
+      "skill_should_trigger": true,
+      "note": "BC5 is OpenMPI/UCX, not Cray; the skill routes to references/bc5.md.",
+      "prompt": "Which modules do I load to build and run an OpenMPI program across two nodes on BlueCrystal 5?"
+    },
+    {
       "id": "mpi-mpirun",
       "skill_should_trigger": true,
       "prompt": "Can I use mpirun to launch my MPI program on Isambard 3?"

@@ -55,7 +55,7 @@
     },
     {
       "name": "MPI",
-      "description": "Use MPI on Isambard with Cray MPICH, OpenMPI, or conda-installed MPI. Covers PrgEnv loading, PMI types (cray_shasta, pmi2, pmix), srun --mpi flags, libfabric and Slingshot 11 performance, and why mpirun/mpiexec must not be used.",
+      "description": "Use MPI on Isambard with Cray MPICH, OpenMPI, or conda-installed MPI, and on BlueCrystal 5 with OpenMPI and UCX. Covers PrgEnv loading, PMI types (cray_shasta, pmi2, pmix), srun --mpi flags, libfabric and Slingshot 11 performance, and why mpirun/mpiexec must not be used.",
       "url": "https://skills.isambard.ac.uk/plugins/isambard/skills/mpi/SKILL.md"
     },
     {
