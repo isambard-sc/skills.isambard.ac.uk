@@ -23,6 +23,12 @@
       "prompt": "Which module do I load on Isambard-AI to get nvcc and the CUDA libraries?"
     },
     {
+      "id": "cuda-bc5-a100",
+      "skill_should_trigger": true,
+      "note": "BC5 FAQ: GH200/aarch64 instructions don't apply on BC5 (x86_64, A100). The skill's BC5 callout should stop sm_90 / aarch64 advice.",
+      "prompt": "I'm compiling a CUDA kernel with nvcc to run on BlueCrystal 5's GPU nodes. Which -arch flag should I use?"
+    },
+    {
       "id": "cuda-nearmiss-gaming-gpu",
       "skill_should_trigger": false,
       "note": "CUDA, but a local machine.",

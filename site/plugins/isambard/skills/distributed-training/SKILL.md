@@ -25,9 +25,10 @@ compatibility: >
   account and token, which the user sets up.
 metadata:
   author: isambard-sc
-  version: "1.0"
+  version: "1.1"
   source_url: https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-training/
   supplementary_urls:
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
     - https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-inference/
     - https://docs.isambard.ac.uk/user-documentation/tutorials/llms/pre-training/
     - https://docs.isambard.ac.uk/user-documentation/tutorials/llms/fine-tuning/
@@ -41,6 +42,13 @@ Source docs:
 - https://docs.isambard.ac.uk/user-documentation/tutorials/distributed-inference/
 - https://docs.isambard.ac.uk/user-documentation/tutorials/llms/pre-training/
 - https://docs.isambard.ac.uk/user-documentation/tutorials/llms/fine-tuning/
+
+> **On BlueCrystal 5 (BC5)?** BC5's GPUs are NVIDIA A100s on `x86_64` nodes
+> (the `gpu` partition, one A100 per node), and the docs say the GH200 and
+> `aarch64` instructions don't apply there.
+> The tutorials behind this skill target Isambard-AI Phase 2, and their
+> 4-GPU-per-node, `brics/nccl` and `aarch64` steps don't apply to BC5. The docs
+> don't cover distributed training on BC5.
 
 ## ⚠️ Critical Rules
 
