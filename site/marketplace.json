@@ -50,7 +50,7 @@
     },
     {
       "name": "Modules",
-      "description": "Use the modules system, Cray Programming Environments (PrgEnv-gnu, PrgEnv-cray), compiler wrappers (cc, CC, ftn), GNU and NVIDIA compilers, and profiling tools (gprof, Cray perftools, Nsight) on Isambard.",
+      "description": "Use the modules system, Cray Programming Environments (PrgEnv-gnu, PrgEnv-cray), compiler wrappers (cc, CC, ftn), GNU and NVIDIA compilers, and profiling tools (gprof, Cray perftools, Nsight) on Isambard, and GNU 12 and EESSI modules on BlueCrystal 5.",
       "url": "https://skills.isambard.ac.uk/plugins/isambard/skills/modules/SKILL.md"
     },
     {
