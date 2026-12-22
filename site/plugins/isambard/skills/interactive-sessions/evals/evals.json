@@ -24,6 +24,12 @@
       "prompt": "Can I use VS Code on an Isambard compute node so I can debug with a GPU?"
     },
     {
+      "id": "interactive-jupyter-bc5",
+      "skill_should_trigger": true,
+      "note": "guides/jupyter.md BC5 tabs: internal 192.168.x.y address, <PROJECT>.bc5.digital-labs tunnel, VPN off campus. Boundary vs slurm (job script).",
+      "prompt": "How do I run JupyterLab on a BlueCrystal 5 compute node and open it in my laptop's browser?"
+    },
+    {
       "id": "interactive-nearmiss-local-jupyter",
       "skill_should_trigger": false,
       "note": "Jupyter, but local.",

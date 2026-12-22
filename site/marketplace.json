@@ -35,7 +35,7 @@
     },
     {
       "name": "Interactive Sessions",
-      "description": "Run interactive sessions on Isambard compute nodes. Covers JupyterHub on Isambard-AI Phase 2, JupyterLab as a Slurm job with an SSH tunnel, custom Jupyter kernels from Conda or virtual environments, and VS Code remote tunnels.",
+      "description": "Run interactive sessions on Isambard and BlueCrystal 5 compute nodes. Covers JupyterHub on Isambard-AI Phase 2, JupyterLab as a Slurm job with an SSH tunnel, custom Jupyter kernels from Conda or virtual environments, and VS Code remote tunnels.",
       "url": "https://skills.isambard.ac.uk/plugins/isambard/skills/interactive-sessions/SKILL.md"
     },
     {
