@@ -18,7 +18,7 @@ compatibility: >
   documented for Isambard-AI only.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/containers/
   supplementary_urls:
     - https://docs.isambard.ac.uk/user-documentation/guides/containers/podman-hpc/
@@ -45,6 +45,9 @@ documented for Isambard-AI). Multi-node jobs require extra setup to use the **Sl
 
 ## Critical Rules
 
+- This guidance applies to the Isambard supercomputers only. Containers are not
+  currently supported on BlueCrystal 5: users may still run them there, but do not
+  apply the Isambard setup in this skill to BlueCrystal 5.
 - Only use container images built for `linux/arm64` on Isambard-AI and Isambard 3
   Grace.
 - Never run x86 or `amd64` images on Isambard-AI or Isambard 3 Grace compute nodes.
@@ -152,7 +155,7 @@ Related skills: `nccl` (NCCL in and out of containers), `mpi` (Cray MPICH and
 `srun --mpi`), `storage` (where to keep images, and mounting SquashFS
 datasets), `distributed-training` (torchrun in NGC containers).
 
-- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/)
+- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/)
 - [Isambard NCCL guide](https://docs.isambard.ac.uk/user-documentation/guides/nccl/)
 - [System storage docs](https://docs.isambard.ac.uk/user-documentation/information/system-storage/)
 - [NGC container registry](https://catalog.ngc.nvidia.com/containers)
