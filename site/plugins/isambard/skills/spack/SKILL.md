@@ -1,16 +1,16 @@
 ---
 name: spack
 description: >
-  Guide for installing, configuring, and using Spack to build software on Isambard AI (BriCS)
-  supercomputers (Isambard-AI Phase 1, Phase 2, Isambard 3 Grace, Isambard 3 MACS).
-  Use this skill whenever a user asks about Spack on Isambard, setting up a Spack environment,
-  using the buildit configuration repository, concretizing or installing Spack packages,
-  adding the isamrepo repository, targeting neoverse_v2 or aarch64 with Spack, or
-  troubleshooting Spack builds on Cray HPE systems with Slingshot 11.
-  Also trigger for questions about building HPC software from source on Isambard,
-  managing Spack environments, or using system compilers and MPI within Spack — even if
-  the user doesn't explicitly say "Spack" but is clearly trying to build software with
-  dependency management on Isambard.
+  Guide for installing, configuring, and using Spack to build software on BriCS
+  supercomputers (Isambard-AI Phase 1, Phase 2, Isambard 3 Grace, Isambard 3 MACS,
+  BlueCrystal 5). Use this skill whenever a user asks about Spack on Isambard or
+  BlueCrystal 5 (BC5), setting up a Spack environment, using the buildit configuration
+  repository, concretizing or installing Spack packages, adding the isamrepo repository,
+  targeting neoverse_v2 or aarch64 with Spack, or troubleshooting Spack builds on Cray
+  HPE systems with Slingshot 11. Also trigger for questions about building HPC software
+  from source on Isambard or BC5, managing Spack environments, or using system compilers
+  and MPI within Spack — even if the user doesn't explicitly say "Spack" but is clearly
+  trying to build software with dependency management on a BriCS system.
 license: CC-BY-SA-4.0. Markdown/image content derived from https://docs.isambard.ac.uk/, © 2024 University of Bristol.
 compatibility: >
   Isambard-AI, Isambard 3 and BlueCrystal 5. Requires access to a login node
@@ -23,7 +23,7 @@ metadata:
     - https://docs.isambard.ac.uk/user-documentation/guides/spack/setup/
 ---
 
-# Spack on Isambard
+# Spack on BriCS Systems
 
 [Spack](https://spack.readthedocs.io) is a package manager for building HPC software and its
 dependencies in a consistent, reproducible way, taking into account the target machine's
@@ -182,7 +182,7 @@ Expected external compilers (`[e]`) per system:
 
 ---
 
-## Step 6 — Add the Isambard Package Repository (Optional)
+## Step 6 — Add the buildit Package Repository (Optional)
 
 The `buildit` repo provides extra packages and fixes not yet upstream in Spack:
 
@@ -250,7 +250,7 @@ spack env deactivate
 | Activate environment | `spack env activate ./myenv` |
 | Apply BriCS config | `spack config add --file buildit/config/<system>/v1.1/packages.yaml` |
 | List compilers | `spack compiler list` |
-| Add Isambard repo | `spack repo add ./buildit/repo/v1.1/spack_repo/isamrepo` |
+| Add buildit repo | `spack repo add ./buildit/repo/v1.1/spack_repo/isamrepo` |
 | Browse packages | `spack list` |
 | Add package to env | `spack add <package>` |
 | Resolve dependencies | `spack concretize` |
@@ -264,7 +264,7 @@ spack env deactivate
 
 - **Always use the `buildit` config** for the correct system — it wires up Slingshot 11 MPI, system compilers, and scientific libraries correctly. Skipping this and letting Spack build its own MPI will produce binaries that don't use the high-speed interconnect.
 - **`view:true`** means installed binaries are symlinked into `./myenv/.spack-env/view/` and available on `PATH` without loading modules.
-- **`concretizer:reuse:false`** forces fresh builds rather than reusing cached installs — recommended for correctness on Isambard.
+- **`concretizer:reuse:false`** forces fresh builds rather than reusing cached installs — recommended for correctness on BriCS systems.
 - **Isambard 3 MACS** has mixed CPU types — build on the node that matches your target architecture.
 - The `spack/opt/` install tree is per-architecture (e.g. `linux-sles15-neoverse_v2`).
 
@@ -280,6 +280,6 @@ Related skills: `modules` (compilers and programming environments), `mpi`
 - [Spack environments tutorial](https://spack-tutorial.readthedocs.io/en/latest/tutorial_environments.html)
 - [Spack FAQ](https://spack.readthedocs.io/en/latest/frequently_asked_questions.html)
 - [buildit repository](https://github.com/isambard-sc/buildit)
-- [Isambard Spack setup guide](https://docs.isambard.ac.uk/user-documentation/guides/spack/setup/)
-- [Isambard MPI guide](https://docs.isambard.ac.uk/user-documentation/guides/mpi/mpi-isambard/)
-- [Isambard modules guide](https://docs.isambard.ac.uk/user-documentation/guides/modules/)
+- [Spack setup guide](https://docs.isambard.ac.uk/user-documentation/guides/spack/setup/)
+- [MPI guides](https://docs.isambard.ac.uk/user-documentation/guides/mpi/) (pick MPI (Isambard) or MPI (BC5))
+- [Modules guide](https://docs.isambard.ac.uk/user-documentation/guides/modules/)
