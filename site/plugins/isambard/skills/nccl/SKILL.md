@@ -18,9 +18,10 @@ compatibility: >
   resources, and the brics/nccl module.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/guides/nccl/
   supplementary_urls:
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
     - https://docs.isambard.ac.uk/user-documentation/guides/containers/apptainer-multi-node/
     - https://docs.isambard.ac.uk/user-documentation/guides/modules/
 ---
@@ -33,6 +34,12 @@ GPUDirect** over the **Slingshot 11** high-speed network.
 
 > **Supported systems:** Isambard-AI Phase 1 ✓ and Phase 2 ✓ only.
 > NCCL is not supported on Isambard 3.
+
+> **On BlueCrystal 5 (BC5)?** BC5's GPUs are NVIDIA A100s on `x86_64` nodes
+> (the `gpu` partition, one A100 per node), and the docs say the GH200 and
+> `aarch64` instructions don't apply there.
+> The NCCL guide covers Isambard-AI only: its Slingshot, `aws-ofi-nccl` and
+> `brics/nccl` setup doesn't apply to BC5, and the docs don't cover NCCL there.
 
 The critical component is the **`aws-ofi-nccl`** network plugin, which bridges NCCL to
 `libfabric` and enables RDMA on Slingshot. Without it, NCCL falls back to TCP sockets

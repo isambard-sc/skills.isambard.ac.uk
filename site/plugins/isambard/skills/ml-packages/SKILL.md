@@ -24,9 +24,10 @@ compatibility: >
   uv or Apptainer as used.
 metadata:
   author: isambard-sc
-  version: "1.1"
+  version: "1.2"
   source_url: https://docs.isambard.ac.uk/user-documentation/applications/ML-packages/
   supplementary_urls:
+    - https://docs.isambard.ac.uk/user-documentation/faqs/bc5-launch/
     - https://docs.isambard.ac.uk/user-documentation/applications/alphafold/
     - https://docs.isambard.ac.uk/user-documentation/tutorials/interactive-ml/
     - https://docs.isambard.ac.uk/user-documentation/tutorials/interactive-alphafold/
@@ -38,6 +39,13 @@ Source docs:
 
 - https://docs.isambard.ac.uk/user-documentation/applications/ML-packages/
 - https://docs.isambard.ac.uk/user-documentation/applications/alphafold/
+
+> **On BlueCrystal 5 (BC5)?** BC5's GPUs are NVIDIA A100s on `x86_64` nodes
+> (the `gpu` partition, one A100 per node), and the docs say the GH200 and
+> `aarch64` instructions don't apply there.
+> Don't apply this skill's Arm64 wheel, GH200 or NGC-for-`aarch64` advice on
+> BC5: see the `python` skill for `x86_64` environments and the `slurm` skill
+> for BC5 GPU jobs. The AlphaFold guide is for Isambard-AI only.
 
 ## ⚠️ Critical Rules
 
